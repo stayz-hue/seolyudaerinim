@@ -1148,11 +1148,67 @@ function validatePhoto() {
   if (!idCardFileObj) return fieldError('uploadArea', '신분증 사진을 올려 주세요.');
   return true;
 }
+// CSS 표시 폭이 늘어도 새 획이 저장할 비트맵 밖으로 나가지 않게 한다.
+// 기존 선은 자동으로 다시 그리거나 지우지 않는다. 재서명은 본인이 선택한다.
+let inkLayoutNeedsReset = false;
+function frameSize(canvas) {
+  const box = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.round(box.width * ratio);
+  const height = Math.round(box.height * ratio);
+  return { width, height, ratio };
+}
+function frameAligned(canvas, size) {
+  return Math.abs(canvas.width - size.width) <= 1 &&
+         Math.abs(canvas.height - size.height) <= 1 &&
+         Math.abs(canvas.getContext('2d').getTransform().a - size.ratio) < 0.001;
+}
+function layoutWarning() {
+  return fieldError('signaturePad1', '서명 칸 크기가 달라져 일부 선이 빠질 수 있어요. 다시 쓰기를 눌러 새로 서명해 주세요.');
+}
+function prepareFrameForInk() {
+  if (inkLayoutNeedsReset) return layoutWarning();
+  const canvas = document.getElementById('signaturePad1');
+  const size = frameSize(canvas);
+  if (size.width < 2 || size.height < 2) return false;
+  if (frameAligned(canvas, size)) return true;
+  if (!signaturePad.isEmpty()) {
+    inkLayoutNeedsReset = true;
+    return layoutWarning();
+  }
+  canvas.width = size.width;
+  canvas.height = size.height;
+  canvas.getContext('2d').setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
+  return true;
+}
+function inkIsVisible() {
+  if (inkLayoutNeedsReset) return layoutWarning();
+  try {
+    const c = document.getElementById('signaturePad1');
+    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    // 투명 배경을 쓰는 이 양식만 대상. 이름이나 서명의 유효성을 판정하지 않는다.
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 3) return true;
+  } catch (_) { /* 화면을 읽지 못한 상태에서 계속하지 않음 */ }
+  return fieldError('signaturePad1', '화면에 서명이 남지 않았어요. 다시 쓰기를 눌러 새로 서명해 주세요.');
+}
+
+function watchInkLayout() {
+  signaturePad.addEventListener('beginStroke', function(event) {
+    if (!prepareFrameForInk()) event.preventDefault();
+  });
+  signaturePad.addEventListener('beforeUpdateStroke', function() {
+    const c = document.getElementById('signaturePad1');
+    if (!frameAligned(c, frameSize(c))) inkLayoutNeedsReset = true;
+  });
+  signaturePad.addEventListener('endStroke', function() {
+    if (inkLayoutNeedsReset) layoutWarning();
+  });
+}
 function validateApplicant() {
   if (!validatePhoto()) return false;
   if (!signaturePad && typeof SignaturePad === 'undefined') return fieldError('signaturePad1', '서명 기능을 불러오지 못했어요. 페이지를 다시 열어 주세요.');
   if (!signaturePad || signaturePad.isEmpty()) return fieldError('signaturePad1', '위임장과 동의서에 사용할 서명을 적어 주세요.');
-  return true;
+  return inkIsVisible();
 }
 function validatePayer() {
   if (!validDepositorName(v('depositorName'))) return fieldError('depositorName', '입금자 이름을 확인해 주세요.');
@@ -1382,6 +1438,52 @@ function searchHospital(query, idx, delay = 0) {
   manual.className = 'hosp-item hosp-manual';
   manual.textContent = '병원 직접 입력';
   manual.onclick = function() { if (isCurrent()) manualInput(idx); };
+  // 검색 응답이 '직접 입력'을 누르는 도중 버튼을 떼었다가 다시 붙이지 않게 한다.
+  let pressing = false;
+  let waiting = null;
+  let resume = null;
+  function deferResults(render) {
+    if (!isCurrent()) return;
+    if (pressing || resume !== null) waiting = render;
+    else render();
+  }
+  function holdManual(event) {
+    if (pressing || !isCurrent()) return;
+    if (event.type === 'pointerdown' && (!event.isPrimary || event.button !== 0)) return;
+    if (event.type === 'keydown' && (event.repeat || ![' ', 'Enter'].includes(event.key))) return;
+    // 취소 직후 다시 누른 동안에는 이전 동작의 타이머가 목록을 바꾸지 않는다.
+    if (resume !== null) {
+      clearTimeout(resume);
+      resume = null;
+    }
+    pressing = true;
+    const events = new AbortController();
+    const opts = {capture:true, signal:events.signal};
+    function release() {
+      if (events.signal.aborted) return;
+      events.abort();
+      pressing = false;
+      // 선택은 click만 처리한다. 터치로 떼고 click이 오기 전에도 버튼을 유지한다.
+      resume = setTimeout(function() {
+        resume = null;
+        const render = waiting;
+        waiting = null;
+        if (render && isCurrent()) render();
+      }, 350);
+    }
+    // 입력칸에서 버튼으로 초점이 옮겨갈 때의 blur는 창 이탈이 아니다.
+    window.addEventListener('blur', release, {signal:events.signal});
+    if (event.type === 'keydown') {
+      manual.addEventListener('blur', release, opts);
+      window.addEventListener('keyup', function(e) { if (event.key === e.key) release(); }, opts);
+    } else {
+      const finish = function(e) { if (event.pointerId === e.pointerId) release(); };
+      window.addEventListener('pointerup', finish, opts);
+      window.addEventListener('pointercancel', finish, opts);
+    }
+  }
+  manual.addEventListener('pointerdown', holdManual);
+  manual.addEventListener('keydown', holdManual);
   function showStatus(message) {
     drop.textContent = '';
     const status = document.createElement('div');
@@ -1397,34 +1499,37 @@ function searchHospital(query, idx, delay = 0) {
     if (!isCurrent()) return;
     fetchHospitalResults(query, idx)
       .then(function(res) {
-        if (!isCurrent()) return;
-        if (!res.places.length) { showStatus('검색 결과 없음'); return; }
-        drop.textContent = '';
-        res.places.forEach(function(place) {
-          const item = document.createElement('button');
-          item.type = 'button';
-          item.className = 'hosp-item';
-          const name = document.createElement('span');
-          name.className = 'hosp-item-name';
-          name.textContent = String(place.name || '');
-          const address = document.createElement('span');
-          address.className = 'hosp-item-addr';
-          address.textContent = String(place.address || '');
-          item.appendChild(name);
-          item.appendChild(address);
-          item.onclick = function(e) {
-            if (!isCurrent()) return;
-            e.stopPropagation();
-            selectHospital(idx, {
-              place_name: place.name, y: place.lat, x: place.lng,
-              road_address_name: place.address, address_name: place.address
-            });
-          };
-          drop.appendChild(item);
+        deferResults(function renderPlaces() {
+          if (!res.places.length) { showStatus('검색 결과 없음'); return; }
+          drop.textContent = '';
+          res.places.forEach(function(place) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'hosp-item';
+            const name = document.createElement('span');
+            name.className = 'hosp-item-name';
+            name.textContent = String(place.name || '');
+            const address = document.createElement('span');
+            address.className = 'hosp-item-addr';
+            address.textContent = String(place.address || '');
+            item.appendChild(name);
+            item.appendChild(address);
+            item.onclick = function(e) {
+              if (!isCurrent()) return;
+              e.stopPropagation();
+              selectHospital(idx, {
+                place_name: place.name, y: place.lat, x: place.lng,
+                road_address_name: place.address, address_name: place.address
+              });
+            };
+            drop.appendChild(item);
+          });
+          drop.appendChild(manual);
         });
-        drop.appendChild(manual);
       })
-      .catch(function() { if (isCurrent()) showStatus('검색 실패'); });
+      .catch(function() {
+        deferResults(function() { showStatus('검색 실패'); });
+      });
   }
   if (delay) searchTimers[idx] = setTimeout(runSearch, delay);
   else runSearch();
@@ -1531,7 +1636,7 @@ function handleUpload(input) {
     if (selection !== idCardSelection) return;
     clearFieldError('uploadArea');
     const needsNewSignature = hasAttachedPhoto && signaturePad && !signaturePad.isEmpty();
-    if (needsNewSignature) signaturePad.clear();
+    if (needsNewSignature) clearSig();
     idCardFileObj = accepted;
     hasAttachedPhoto = true;
     idCardLoading = false;
@@ -1627,8 +1732,13 @@ function initSig() {
     minWidth: 1.8,
     maxWidth: 3.8
   });
+  watchInkLayout();
 }
-function clearSig() { if (signaturePad) signaturePad.clear(); }
+function clearSig() {
+  if (signaturePad) signaturePad.clear();
+  inkLayoutNeedsReset = false;
+  clearFieldError('signaturePad1');
+}
 
 /* ================================================
    SUBMIT

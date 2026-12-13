@@ -64,7 +64,18 @@ function fixture(options = {}) {
     scrollIntoView(options) { this.scrollPosition = options.block; }
     contains(child) { return child === this || this.children.some(item => item.contains(child)); }
     getBoundingClientRect() { return {width:320, height:200}; }
-    getContext() { return {drawImage() {}, fillRect() {}, scale() {}}; }
+    getContext() {
+      const self = this;
+      return {
+        drawImage() {}, fillRect() {}, scale() {},
+        getTransform() { return {a:1}; },
+        setTransform() {},
+        getImageData() {
+          if (self.unreadable) throw new Error('simulated image read failure');
+          return {data:new Uint8ClampedArray([0,0,0,self.blank ? 0 : 255])};
+        }
+      };
+    }
     toBlob(callback, type) { blobs.push(blob => callback(blob && {type, ...blob})); }
   }
   for (const match of html.matchAll(/<([\w-]+)\b([^>]*\bid="([^"]+)"[^>]*)>/g)) {
@@ -274,7 +285,7 @@ test('leaving before delayed signature setup does not create a zero-size pad',()
   const canvas=f.elements.get('signaturePad1');
   let visible=true,created=0;
   canvas.getBoundingClientRect=()=>visible?{width:320,height:116}:{width:0,height:0};
-  f.context.SignaturePad=class { constructor() { created++; } };
+  f.context.SignaturePad=class { constructor() { created++; } addEventListener() {} };
   f.run('goToStep(2)');
   const firstSetup=[...f.timers.values()].find(timer=>timer.delay===200);
   visible=false;f.run('goToStep(4)');firstSetup.callback();
@@ -963,3 +974,121 @@ test('replacing a decoding photo and failing its replacement release each object
   assert.equal(f.run('idCardFileObj'), null);
   assert.equal(f.elements.get('uploadTitle').textContent, '신분증 사진 다시 올리기');
 });
+
+// Added locally for the screen-only proposal. Original cases remain in place.
+// The fixture supplies simulated pixels. Separate browser checks inspect PNG output.
+for (const place of ['before', 'after']) {
+  for (const failure of ['blank','unreadable']) {
+    test('Additional ink check / '+place+' dialog / '+failure,async()=>{
+      const f=fixture();
+      f.seedForm();
+      const surface=f.elements.get('signaturePad1');
+      if(place==='after'){
+        f.click('openPayerButton');
+        assert.equal(f.elements.get('payerDialog').open,true);
+      }
+      surface[failure]=true;
+      if(place==='after')f.click('selfPayerButton');
+      else f.submit();
+      await tick();
+      assert.equal(f.requests.length,0);
+      assert.equal(f.run('submissionComplete'),false);
+      assert.equal(surface.getAttribute('aria-invalid'),'true');
+      assert.equal(f.run('submissionUncertain'),false);
+      f.run('clearSig()');
+      surface[failure]=false;
+      f.run('signaturePad.empty=false');
+      f.submit();
+      await tick();
+      assert.equal(f.requests.length,1);
+      assert.equal(f.run('submissionComplete'),true);
+    });
+  }
+}
+
+test('resize an empty pad before ink; never reset a signed pad on the next stroke',()=>{
+  const f=fixture(), c=f.elements.get('signaturePad1');
+  f.seedForm();
+  const events={};
+  const pad=f.run('signaturePad');
+  pad.addEventListener=(name,handler)=>{events[name]=handler};
+  let width=280;
+  f.context.window.devicePixelRatio=2;
+  c.getBoundingClientRect=()=>({width,height:140});
+  c.width=560; c.height=280;
+  let scale=2;
+  c.getContext=()=>({
+    getTransform:()=>({a:scale}),
+    setTransform:x=>{scale=x},
+    getImageData:()=>({data:[0,0,0,255]})
+  });
+  f.run('watchInkLayout()');
+  pad.empty=true;
+  width=372;
+  let blocked=0;
+  const start=()=>events.beginStroke({preventDefault(){blocked++}});
+  start();
+  assert.equal(c.width,744);
+  assert.equal(blocked,0);
+  pad.empty=false;
+  width=280;
+  start();
+  assert.equal(blocked,1);
+  assert.equal(c.width,744);
+  assert.equal(pad.isEmpty(),false);
+  assert.equal(f.run('validateApplicant()'),false);
+  f.run('clearSig()');
+  start();
+  assert.equal(c.width,560);
+  assert.equal(blocked,1);
+});
+
+for (const action of ['click','cancel','retry','stale']) {
+  test('manual hospital control during lookup / '+action,async()=>{
+    let finish;
+    const f=fixture({fetch:()=>new Promise(resolve=>{finish=resolve})});
+    const listeners={}, buttons={}, capture={};
+    f.seedForm();
+    const doc=f.context.document, create=doc.createElement;
+    doc.createElement=tag=>{
+      const el=create(tag);
+      if(tag==='button')el.addEventListener=(k,fn)=>{buttons[k]=fn};
+      return el;
+    };
+    f.context.window.addEventListener=(k,fn,opts)=>{
+      listeners[k]=fn; capture[k]=!!opts.capture;
+      opts.signal.addEventListener('abort',()=>{delete listeners[k]},{once:true});
+    };
+    f.run("searchHospital('테스트 병원',1)");
+    await tick();
+    const drop=f.elements.get('hospDrop_1'),manual=drop.children.at(-1);
+    const press=id=>buttons.pointerdown({type:'pointerdown',isPrimary:true,button:0,pointerId:id});
+    function advance(){
+      for (const [id,timer] of [...f.timers]) if (timer.delay===350) {
+        f.timers.delete(id);
+        timer.callback();
+      }
+    }
+    press(2);
+    if (capture.blur) listeners.blur({target:f.elements.get('hospital_1')});
+    advance();
+    finish({ok:true,json:async()=>({ok:true,places:[{name:'대조 병원',address:'모의 주소'}]})});
+    await tick();
+    assert.match(drop.textContent,/검색 중/);
+    if(action==='retry'){
+      listeners.pointercancel({pointerId:2});
+      press(3);
+      advance();
+      assert.match(drop.textContent,/검색 중/);
+      listeners.pointerup({pointerId:3});
+    }else if(action==='cancel'){
+      listeners.pointercancel({pointerId:2});
+    }else listeners.pointerup({pointerId:2});
+    if(action==='stale')f.set('hospital_1','다른 검색어');
+    if(action==='click'||action==='retry')manual.onclick();
+    advance();
+    assert.deepEqual(Object.keys(listeners),[]);
+    if(action==='click'||action==='retry')assert.equal(f.run('hospitalCoords[0].manual'),true);
+    assert.equal(drop.textContent.includes('대조 병원'),action==='cancel');
+  });
+}
