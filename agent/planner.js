@@ -16,24 +16,32 @@ function plan(input){
     ![undefined,'post','email'].includes(delivery)||(document==='image'&&delivery==='email'))return invalid();
   const rules='병원 소재지 기준 서울·경기, 거주지 무관. 성인 본인의 동의·서명과 보험사 제출용 기준. 정신과 기록 제외. 미성년자·사망자·동의 곤란·신규 진단서는 일반 신청으로 안내하지 마세요.';
   const info={ok:true,scope:rules,privacy:service.privacy,guideUrl:root,applicationUrl:null};
+  const method=delivery??(doc?.id==='image'?'post':null);
+  const fee=service.servicePerHospital*count;
+  const estimate=(mode,proxy)=>{
+    const postage=mode==='post'?service.postPerRequest:0;
+    const oneDisc=doc?.id==='image'&&count===1&&Number.isInteger(proxy?.fee)?proxy.fee:null;
+    return {delivery:mode,agencyFee:fee,postage,initialAmount:fee+postage,hospitalFeeForOneDisc:oneDisc,
+      estimatedTotal:oneDisc===null?null:fee+postage+oneDisc};
+  };
+  const costs=proxy=>method?[estimate(method,proxy)]:[estimate('email',proxy),estimate('post',proxy)];
+  if(count>1||delivery||doc?.id==='image'){
+    const estimates=costs(null);
+    Object.assign(info,{count,delivery:method,estimates,initialAmount:method?estimates[0].initialAmount:null,
+      costNote:'서로 다른 병원 수 기준 대행료와 한 번의 배송료입니다. 병원 발급비 별도, 발급 조건은 지점별로 확인하세요. 이 금액으로 송금하지 마세요.'});
+    info.guideUrl+='#'+encode({kind:doc?.id||'',count,via:delivery||'email'});
+  }
   if(!row)return {...info,documents:docs.map(({id,label})=>({id,label})),hospitals:directory.map(({id,name,address,aliases})=>({id,name,area:address.split(' ').slice(0,2).join(' '),alias:aliases[0]||name})),message:'지점이 모호하면 먼저 병원 소재지를 확인하세요. 목록은 대행 가능 여부와 무관한 조사 범위입니다.'};
   const fact=facts[row.id], {id,name,address,aliases}=row;
   Object.assign(info,{hospital:{id,name,address,aliases},checked:fact.checked,guideUrl:href(id),verified:fact.verified,
     hospitalNote:fact.note,source:fact.verified?fact.url:null,inquiryUrl:service.inquiryUrl,
     conditions:'신분증·동의서·위임장 등은 해당 병원 안내를 확인하세요. 전자서명 인정 여부와 원본 제출 조건은 별도 확인이 필요해요.'});
   const route=d=>({id:d.id,label:d.label,self:fact.self.some(x=>x.id===d.id),proxy:fact.proxy.some(x=>x.id===d.id)});
+  if(!doc&&fact.verified&&(count>1||delivery==='post'))info.guideUrl+='#'+encode({count,via:delivery||'email'});
   if(!doc)return {...info,documents:docs.map(route),message:'self는 본인 발급 안내, proxy는 지정대리인 안내가 확인된 경우예요. 표시가 없으면 병원 확인이 필요해요. 업체의 발급을 보장하지 않아요.'};
   if(fact.verified)info.guideUrl+='#'+encode({kind:doc.id,count,via:delivery||'email'});
   const self=fact.self.find(x=>x.id===doc.id)||null,proxy=fact.proxy.find(x=>x.id===doc.id)||null;
-  const method=delivery??(doc.id==='image'?'post':null);
-  const fee=service.servicePerHospital*count;
-  const estimate=mode=>{
-    const postage=mode==='post'?service.postPerRequest:0;
-    const oneDisc=doc.id==='image'&&count===1&&Number.isInteger(proxy?.fee)?proxy.fee:null;
-    return {delivery:mode,agencyFee:fee,postage,initialAmount:fee+postage,hospitalFeeForOneDisc:oneDisc,
-      estimatedTotal:oneDisc===null?null:fee+postage+oneDisc};
-  };
-  const routes=method?[estimate(method)]:[estimate('email'),estimate('post')];
+  const routes=costs(proxy);
   // Directory entries never authorize a preset. Only explicit, pre-existing public offers do.
   const legacy=proxy&&count===1&&method?quote({hospital:id,document:doc.id,delivery:method}):null;
   const option=legacy?.ok?legacy.options[0]:null;

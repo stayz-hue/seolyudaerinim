@@ -4,7 +4,7 @@
   const kind=id('kind'), via=id('via'),count=id('count'),calc=id('estimate'),list=id('places');
   const query=new URLSearchParams(location.search);
   const quiet=query.getAll('preview').includes('1')||query.getAll('analytics').includes('off');
-  const ref=location.hash==='#guide'||location.hash.endsWith('-G')?'guide':'web';
+  const ref=window.seoryuView?.channel(location.hash,document.referrer)||'web';
   const countEvent=type=>{if(!quiet)window.seoryuCount?.(type,ref)};
   const selection=window.seoryuView;
   if(!selection)return;
@@ -74,8 +74,8 @@
   const missing=id('missing')?.textContent;
   function init(){
     const frag=location.hash.slice(1).replace(/-G$/,'');
-    if(!list){
-      const state=selection.read(location.hash,codes);
+    const state=selection.read(location.hash,codes);
+    if(!list||state){
       if(state){kind.value=state.kind;count.value=String(state.count);preferredVia=state.via;}
       else if(!frag){kind.value='';count.value='1';preferredVia='email';}
     }else if(frag.startsWith('doc-')&&id(frag)?.tagName==='DETAILS')id(frag).open=true;

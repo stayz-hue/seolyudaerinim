@@ -61,7 +61,7 @@
 
 `node --test tests/plan-live-data.test.cjs`는 저장소의 실제 자료와 Netlify 함수, MCP, WebMCP의 결과를 병원 50곳과 서류 15종의 조합 750건에서 대조한다. 750건은 검사 수다. 모바일 브라우저 등록 환경과 네트워크는 로컬에서 재현한다. 운영 서버나 실제 기기에 접속하는 검사는 별도로 진행한다.
 
-조회 범위는 `agent/directory.json`에서 관리한다. 기존 신청서에 연결하는 병원명과 지점, 주소 및 대리인 조건, 수수료, 근거 링크, 확인일은 `agent/hospitals.json`에서 관리한다. 안내 범위를 확대해도 신청서에 미리 채울 수 있는 범위를 자동으로 늘리지 않는다. 기존 ID를 다른 병원에 재사용하지 않는다. 공식 안내를 다시 확인한 뒤 변경한다. 요금 변경 시 기존 신청서 `calcFee`와 `agent/rules.js`의 차이가 없는지 검사한다. `node agent/render-guide.cjs`로 검색용 HTML을 갱신하고 `node agent/render-guide.cjs --check` 및 `node --test tests/*.test.cjs`를 실행한다. 미리보기에서 연결 점검과 일반 신청, 기간 변경, 수령 방법을 확인한다. 실제 신분증, 고객명, 주문번호를 테스트에 넣지 않는다.
+조회 범위는 `agent/directory.json`에서 관리한다. 기존 신청서에 연결하는 병원명과 지점, 주소 및 대리인 조건, 수수료, 근거 링크, 확인일은 `agent/hospitals.json`에서 관리한다. 안내 범위를 확대해도 신청서에 미리 채울 수 있는 범위를 자동으로 늘리지 않는다. 기존 ID를 다른 병원에 재사용하지 않는다. 공식 안내를 다시 확인한 뒤 변경한다. 요금 변경 시 기존 신청서 `calcFee`와 `agent/rules.js`의 차이가 없는지 검사한다. `node agent/render-guide.cjs` 및 `node agent/render-find.cjs`로 정적 페이지와 사이트맵을 갱신하고 `node agent/render-find.cjs --check`와 `node agent/render-guide.cjs --check` 및 `node --test tests/*.test.cjs`를 실행한다. 미리보기에서 연결 점검과 일반 신청, 기간 변경, 수령 방법을 확인한다. 실제 신분증, 고객명, 주문번호를 테스트에 넣지 않는다.
 
 병원 검색이 중단되면 이용자가 안내된 이름과 주소를 재확인한 뒤 기존 직접 입력란을 채울 수 있다. 응답이 모호하거나 주소가 일치하지 않으면 자동 반영하지 않는다. 외부 안내나 통계가 중단되어도 일반 신청은 독립적으로 작동한다. 통계는 선택 경로와 단계별 횟수이며 실제 입금 증빙이 아니다.
 

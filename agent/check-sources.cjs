@@ -67,7 +67,9 @@ const keywords = {
 const documentWords = {
   image:/영상(?:자료|복사|사본|저장|cd|dvd)|시디|디스크|cd|dvd/i,
   receipt:/영수증/, detail:/세부내역|세부산정/, record:/의무기록|진료기록/,
-  visit:/통원|외래진료사실/, discharge:/입퇴원/, diagnosis:/진단서/
+  visit:/통원|외래진료사실/, discharge:/입퇴원/, diagnosis:/진단서/,
+  first:/초진/, progress:/경과기록|재진기록/, summary:/퇴원요약/, operation:/수술기록/,
+  test:/검사결과/, pathology:/조직검사|병리결과/, report:/판독지|판독결과/, surgery:/수술확인/
 };
 const skipTags = /^(head|header|footer|nav|aside|script|style|template|noscript|select|svg|iframe)$/;
 const ignoreBox = /(?:class|id|role)\s*=\s*["'][^"']*(?:navigation|gnb|lnb|snb|header|footer|nav|menu|breadcrumb|notice|popup|banner|sidebar|quick)/i;

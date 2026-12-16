@@ -43,3 +43,18 @@ test('all verified branches have canonical static pages, citations and correct l
  assert.equal(canon.size,46);
  assert.equal([...xml.matchAll(/<loc>/g)].length,canon.size+3);
 });
+test('aggregate AI attribution is a category only, not the referrer, and is separate from applications',()=>{
+ const {channel}=require('../agent/view-state.js');
+ for(const url of ['https://chatgpt.com/','https://gemini.google.com/app?private','https://www.perplexity.ai/'])assert.equal(channel('',url),'ai');
+ for(const url of ['','garbage','https://www.google.com/?q=ai','https://random.test/chatgpt.com','https://chatgpt.com.example.org'])assert.equal(channel('',url),'web');
+ const sent=[],window={};
+ require('node:vm').runInNewContext(fs.readFileSync(require.resolve('../agent/count.js'),'utf8'),{window,navigator:{},location:{origin:'https://grand-raindrop-d7f7de.netlify.app',search:''},document:{visibilityState:'visible'},URLSearchParams,fetch:async(url,req)=>sent.push(req.body)});
+ for(const type of ['plan_view','self_open','plan_continue','preset_receipt','patient','guide_view'])window.seoryuCount(type,'ai');
+ assert.deepEqual(sent,['plan_view|ai','self_open|ai','plan_continue|ai']);
+});
+test('two unnamed hospitals, one mailing fee, no inferred application',()=>{
+ const p=plan({count:2,delivery:'post'});assert.equal(p.initialAmount,70000);assert.equal(p.applicationUrl,null);
+ assert.equal(p.estimates[0].postage,20000);
+ assert.equal(p.estimates[0].estimatedTotal,null);
+ assert.equal(read(new URL(p.guideUrl).hash,known).count,2);
+});
