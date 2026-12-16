@@ -1,17 +1,18 @@
 'use strict';
 
-// Stateless Streamable HTTP. This module only reads the public catalog and quote.
+// Stateless Streamable HTTP. This module only reads the public guide, catalog and quote.
 // No calls to intake, patient records, payment, or tracking endpoints.
 const { catalog, quote } = require('../../agent/service.cjs');
 
+const { planTool, lookup } = require('./plan.js');
 const current = '2026-07-28';
 // Older revisions require batch or SSE behavior that this single-message endpoint does not advertise.
 const legacy = ['2025-11-25', '2025-06-18'];
 const versions = [current, ...legacy];
 const prefix = 'io.modelcontextprotocol/';
-const serverInfo = { name: 'seoryu-daerinim', title: '서류대리님', version: '1.0.0' };
+const serverInfo = { name: 'seoryu-daerinim', title: '서류대리님', version: '1.1.0' };
 const capabilities = { tools: {} };
-const instructions = '병원명과 주소를 대조한 뒤 공개 코드만 사용하세요. 개인 정보나 진료 내용을 요청하거나 전송하지 마세요. 예상 비용과 발급 조건을 안내하고 신청, 서명, 입금은 이용자가 직접 진행합니다.';
+const instructions = '병원명과 주소를 대조한 뒤 공개 코드만 사용하세요. 개인 정보나 진료 내용을 요청하거나 전송하지 마세요. 본인 발급을 먼저 안내하세요. 대행은 서울·경기 병원의 보험사 제출용으로 성인 본인의 동의와 서명이 필요합니다. 정신과 기록은 제외합니다. 미성년자·사망자·동의 곤란·신규 진단서는 일반 신청으로 연결하지 마세요. 신청, 서명, 입금은 이용자가 직접 진행합니다.';
 const allowedOrigins = new Set([
   'https://grand-raindrop-d7f7de.netlify.app',
   'https://seoryu-daerinim.daeriseo.chatgpt.site',
@@ -43,6 +44,7 @@ const tools = [
       },
     },
   },
+  { ...toolInfo, ...planTool },
 ];
 
 const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -56,6 +58,8 @@ function runTool(name, args = {}) {
   if (name === 'list_hospitals') {
     if (!only(args, [])) return invalid();
     data = catalog();
+  } else if (name === planTool.name) {
+    data = lookup(args);
   } else {
     const { hospital, document, delivery } = args;
     if (!only(args, ['hospital', 'document', 'delivery']) ||

@@ -12,12 +12,12 @@
     {
       "type": "openapi",
       "url": "https://grand-raindrop-d7f7de.netlify.app/openapi.json",
-      "description": "서울·경기 병원별 진료기록 사본과 영상 CD·DVD 대리 발급 안내 및 예상 비용 조회 전용. 개인정보 없이 공개된 선택 코드만 사용합니다."
+      "description": "서울·경기 병원의 서류별 본인 온라인 발급, 방문 및 대리 발급 경로와 예상 비용을 공개 코드만으로 조회합니다. 신청이나 결제는 처리하지 않습니다."
     },
     {
       "type": "mcp",
       "url": "https://grand-raindrop-d7f7de.netlify.app/mcp",
-      "description": "list_hospitals로 안내 대상 병원과 서류를 확인하고 estimate_service로 예상 비용을 조회합니다. 신청 링크는 이용자가 직접 엽니다."
+      "description": "plan_documents로 병원별 직접 발급과 대리 발급 조건을 확인합니다. list_hospitals와 estimate_service는 신청서에 미리 채울 수 있는 병원과 서류의 견적 전용입니다. 결과의 신청 링크는 이용자가 직접 엽니다."
     }
   ],
   "tasks": {

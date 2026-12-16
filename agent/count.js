@@ -8,7 +8,7 @@
           navigator.webdriver || navigator.globalPrivacyControl || ['1','yes'].includes(navigator.doNotTrack)
           || query.getAll('analytics').includes('off') || query.getAll('preview').includes('1')
           || counted.has(event) || !['tool','web','guide'].includes(channel)
-          || !['guide_view','guide_continue','preset_view','preset_applied','preset_receipt'].includes(event)) return;
+          || !['plan_view','self_open','plan_continue','guide_view','guide_continue','preset_view','preset_applied','preset_receipt'].includes(event)) return;
       if (document.prerendering || document.visibilityState !== 'visible') {
         document.addEventListener('visibilitychange', () => window.seoryuCount(event,channel), {once:true});
         return;

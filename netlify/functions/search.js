@@ -2,7 +2,7 @@
 // 네이버 검색결과의 가공·혼합 및 개발자센터 검색 API 의존을 제거한다.
 // 신청 화면 응답 스키마 {ok, places:[{name,address,lat,lng,tel,category,source}]} 유지.
 
-const HIRA_TIMEOUT_MS = 3500;
+const HIRA_TIMEOUT_MS = process.env.CONTEXT === "deploy-preview" ? 8000 : 3500;
 const CACHE_LIMIT = 256;
 const RESULT_TTL_MS = 15 * 60 * 1000;
 const EMPTY_TTL_MS = 30 * 1000;
@@ -44,7 +44,7 @@ function errorCategory(err) {
   if (err?.name === 'TimeoutError' || err?.name === 'AbortError') return 'timeout';
   if (err instanceof SyntaxError) return 'format';
   const text = String(err?.message || '');
-  if (text === 'HIRA HTTP 429' || /^HIRA resultCode (22|20)$/.test(text)) return 'capacity';
+  if (text === 'HIRA HTTP 429' || /^HIRA resultCode (22|23)$/.test(text)) return 'capacity';
   if (/^HIRA HTTP /.test(text)) return 'provider_http';
   if (/^HIRA resultCode /.test(text)) return 'provider_reply';
   if (/^HIRA (response|hospital) /.test(text)) return 'format';

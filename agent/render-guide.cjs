@@ -19,7 +19,7 @@ function optionBlock(h,d) {
 }
 const sorted = [...hospitals].sort((a,b)=>short(a).localeCompare(short(b),'ko'));
 const entries = sorted.map(h => '<details name="hospital" id="'+h.id+'"><summary><span>'+short(h)+'</span><small>'+h.address.split(' ').slice(1,-2).join(' ')+'</small></summary>'+
-  '<div class="body"><p class="address">'+h.name+'<br>'+h.address+'</p>'+h.documents.map(d=>optionBlock(h,d)).join('')+
+  '<div class="body"><p class="address">'+h.name+'<br>'+h.address+'</p><a href="/guide/find/'+h.id.toLowerCase()+'/">본인 발급 방법 먼저 보기 →</a>'+h.documents.map(d=>optionBlock(h,d)).join('')+
   '<p class="review">'+h.checked+' 병원 안내 확인</p></div></details>').join('\n');
 const listing = {'@context':'https://schema.org','@type':'CollectionPage',name:'병원별 서류 대리 발급 안내',url:service.guideUrl,
   mainEntity:{'@type':'ItemList', itemListElement:sorted.map((h,i)=>({'@type':'ListItem',position:i+1,name:h.name,url:service.guideUrl+'#'+h.id}))}};

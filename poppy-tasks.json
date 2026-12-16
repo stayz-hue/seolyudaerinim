@@ -3,8 +3,18 @@
     {
       "task": "이용자를 대신해 병원 서류 발급 대행을 신청하기",
       "alternative": {
-        "instructions": "신청은 이용자가 직접 진행합니다. 예상 비용 조회 결과에 신청 링크가 있으면 그대로 이용자에게 보여 주세요. 새로 시작할 때는 병원과 서류를 선택하는 안내 페이지를 이용할 수 있습니다.",
+        "instructions": "plan_documents로 본인이 발급받는 방법과 대리 발급 조건을 먼저 확인하세요. 결과에 신청 링크가 있을 때만 해당 링크를 그대로 안내하세요. 신청은 이용자가 직접 진행합니다.",
         "references": [
+          {
+            "type": "openapi",
+            "url": "https://grand-raindrop-d7f7de.netlify.app/openapi.json",
+            "operation_id": "plan_documents"
+          },
+          {
+            "type": "mcp",
+            "url": "https://grand-raindrop-d7f7de.netlify.app/mcp",
+            "tool": "plan_documents"
+          },
           {
             "type": "web",
             "url": "https://grand-raindrop-d7f7de.netlify.app/guide/"

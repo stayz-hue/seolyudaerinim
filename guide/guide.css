@@ -45,3 +45,5 @@ footer{border-top:1px solid var(--line);padding-top:22px;margin-top:30px;color:v
 .hint{font-size:15px;margin:0 0 12px}
 .faq summary{justify-content:space-between;font-size:17px;min-height:56px}
 .faq details p{padding:0 8px 18px 0;font-size:16px}
+
+.finder-link{display:block;margin-top:14px;padding:14px 10px;background:#302b26;color:white;font:18px/1.4 var(--sd-font-title);text-align:center;border-radius:12px;text-decoration:none}.body>.address+a{display:block;margin:0 0 14px}

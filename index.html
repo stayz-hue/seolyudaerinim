@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서류대리님">
 <meta property="og:title" content="서류대리님 — 진료기록 발급 대행">
-<meta property="og:description" content="의무기록 발급 대행 · 서울/경기">
+<meta property="og:description" content="서울·경기 병원 진료기록 사본과 영상 CD 대리 발급. 병원당 25,000원, 병원 발급비 별도. 본인 발급과 대행 방법을 확인하세요.">
 <meta property="og:url" content="https://grand-raindrop-d7f7de.netlify.app/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://grand-raindrop-d7f7de.netlify.app/og-image.png">
@@ -25,9 +25,9 @@
 <meta property="og:image:alt" content="서류대리님 봉투 로고">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="서류대리님 — 진료기록 발급 대행">
-<meta name="twitter:description" content="의무기록 발급 대행 · 서울/경기">
+<meta name="twitter:description" content="서울·경기 병원 진료기록 사본과 영상 CD 대리 발급. 병원당 25,000원, 병원 발급비 별도. 본인 발급과 대행 방법을 확인하세요.">
 <meta name="twitter:image" content="https://grand-raindrop-d7f7de.netlify.app/og-image.png">
-<meta name="description" content="의무기록 발급 대행 · 서울/경기">
+<meta name="description" content="서울·경기 병원 진료기록 사본과 영상 CD 대리 발급. 병원당 25,000원, 병원 발급비 별도. 본인 발급과 대행 방법을 확인하세요.">
 <link rel="canonical" href="https://grand-raindrop-d7f7de.netlify.app/">
 <script type="application/ld+json">
 {
@@ -772,6 +772,7 @@ canvas#signaturePad1{
           </div>
           </div>
         </section>
+        <a href="/guide/find/" style="display:block;padding:12px 2px 16px;text-align:center;font-size:16px;color:var(--sd-brand);text-underline-offset:4px">우리 병원 발급 방법과 비용 먼저 보기 →</a>
         <details class="sd-home-guide">
           <summary class="sd-guide-toggle">이용 안내<svg class="sd-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg></summary>
           <div class="sd-guide-content">
@@ -1977,7 +1978,7 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshFeePreview();
   goToStep(0);
   // Ordinary visits do not load the optional guide, its data or its metrics.
-  if (/^#P[0-9]{3}[RI][EP](?:-[WG])?$/.test(window.location.hash)) {
+  if (/^#(?:P[0-9]{3}[RI]|D[0-9]{3}-(?:first|progress|summary|operation|test|pathology|report|receipt|detail|diagnosis|discharge|visit|surgery)-)[EP](?:-[WG])?$/.test(window.location.hash)) {
     const preset = document.createElement('script');
     preset.src = '/agent/preset.js';
     document.head.appendChild(preset);
