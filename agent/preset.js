@@ -55,6 +55,7 @@
       fee.hidden=false;
       original.textContent=previousTitle;
       original.classList.add('sd-primary');
+      original.style.fontSize='';
       original.classList.remove('sd-secondary');
       window.removeEventListener('hashchange', revert);
       original.removeEventListener('click', revert);
@@ -66,30 +67,61 @@
     fee.hidden=true;
     original.textContent='직접 입력으로 시작';
     original.classList.replace('sd-primary','sd-secondary');
+    original.style.fontSize='16px';
     original.addEventListener('click',revert);
     window.addEventListener('hashchange',revert);
     const fresh = () => panel.isConnected && untouched();
+    let manual;
+    const allowManual = () => {
+      if (!manual) {
+        manual = add('button','위 주소 확인 후 직접 입력란에 채우기');
+        manual.type='button';
+        manual.id='presetManual';
+        manual.className='sd-secondary';
+        manual.style.cssText='font-size:16px;text-decoration:underline;text-underline-offset:4px';
+        manual.onclick=() => {
+          if (fresh() && !manual.hidden && !start.disabled) apply(null);
+        };
+      }
+      manual.hidden=false;
+    };
     start.onclick = async () => {
       if (!fresh() || start.disabled) return;
+      if (manual) manual.hidden=true;
       start.disabled=true;
       start.textContent='병원 주소 확인 중…';
-      let match;
+      let match, unavailable=false;
       try {
         const {places} = await fetchHospitalResults(hospital.name, 'preset');
         match = api.matchHospital(hospital,places);
-      } catch { /* Ordinary search remains available. */ }
+      } catch { unavailable=true; }
       if (!fresh()) return;
       if (!match) {
-        message.textContent='병원 이름과 주소를 확인하지 못했어요. 아래에서 직접 입력하거나 다시 확인해 주세요.';
+        if (unavailable) {
+          message.textContent='병원 검색이 지연되고 있어요. 위 병원 이름과 주소가 맞으면 직접 입력란에 그대로 옮길 수 있어요.';
+          allowManual();
+        } else {
+          message.textContent='검색 결과에서 같은 병원을 한 곳으로 확인하지 못했어요. 병원명과 주소를 직접 확인해 주세요.';
+        }
         start.disabled=false;
         start.textContent='병원 다시 확인';
         return;
       }
+      apply(match);
+    };
+    function apply(match) {
       revert();
       goToStep(4);
       if (v('hospital_1') || v('docEtc_1') || hospitalCoords[0]) return;
-      selectHospital(1, {place_name:match.name, y:match.lat, x:match.lng,
-        road_address_name:match.address, address_name:match.address});
+      if (match) {
+        selectHospital(1, {place_name:match.name, y:match.lat, x:match.lng,
+          road_address_name:match.address, address_name:match.address});
+      } else {
+        byId('hospital_1').value=hospital.name;
+        byId('hospAddr_1').value=hospital.address;
+        manualInput(1);
+        byId('stepTitle4').focus({preventScroll:true});
+      }
       byId('docEtc_1').value=doc.label;
       setDelivery(option.delivery);
       if (doc.id==='image') {
@@ -100,7 +132,7 @@
         hint.textContent='영상 디스크는 빠른 등기로 보내드려요.';
         email.closest('fieldset').append(hint);
         const update=()=>{
-          const stillDisc = v('docEtc_1').trim()===doc.label && v('hospital_1')===match.name;
+          const stillDisc = v('docEtc_1').trim()===doc.label && v('hospital_1')===(match?.name || hospital.name);
           email.disabled=stillDisc;
           hint.hidden=!stillDisc;
           if (stillDisc && deliveryMethod!=='post') setDelivery('post');
@@ -121,7 +153,7 @@
         });
         watcher.observe(box,{attributes:true,attributeFilter:['class']});
       }
-    };
+    }
     const metrics = document.createElement('script');
     metrics.src='/agent/count.js';
     metrics.onload=() => {

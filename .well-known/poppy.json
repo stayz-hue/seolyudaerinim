@@ -12,7 +12,7 @@
     {
       "type": "openapi",
       "url": "https://grand-raindrop-d7f7de.netlify.app/openapi.json",
-      "description": "서울·경기 병원별 진료기록 사본과 영상 CD 대리 발급 안내 및 예상 비용 조회 전용. 개인정보 없이 공개된 선택 코드만 사용합니다."
+      "description": "서울·경기 병원별 진료기록 사본과 영상 CD·DVD 대리 발급 안내 및 예상 비용 조회 전용. 개인정보 없이 공개된 선택 코드만 사용합니다."
     },
     {
       "type": "mcp",

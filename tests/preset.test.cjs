@@ -242,3 +242,23 @@ test('analytics opt-out and preview flags do not prevent starting the applicatio
     assert.deepEqual(f.metrics, []);
   }
 });
+
+test('outage only: user can explicitly confirm the address into ordinary manual fields',async()=>{
+  for(const mode of ['empty','duplicate','address','name']) {
+    const f=await visit('#P001IP',mode);
+    await f.start();
+    assert.equal(f.el('presetManual'),undefined);
+  }
+  const f=await visit('#P001IP','outage');
+  await f.start();
+  assert.equal(f.run('hospitalCoords.length'),0);
+  f.el('presetManual').onclick();
+  assert.equal(f.el('hospital_1').value,place.name);
+  assert.equal(f.el('hospAddr_1').value,place.address);
+  assert.equal(f.run('hospitalCoords[0].manual'),true);
+  assert.equal(f.el('delivery_email').disabled,true);
+  assert.equal(f.run('calcFee().total'),45000);
+  f.run('nextStep(4)');
+  assert.ok(f.el('screen5').classList.contains('active'));
+  assert.equal(f.posts.length,0);
+});

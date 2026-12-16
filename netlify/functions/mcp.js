@@ -90,12 +90,14 @@ exports.handler = async function handler(event) {
     h.origin = values[0];
   }
   if (h.origin !== undefined) {
-    if (!allowedOrigins.has(h.origin)) return empty(403);
+    const ownPreview = /^deploy-preview-[1-9]\d*--grand-raindrop-d7f7de\.netlify\.app$/.test(h.host)
+      && h.origin === 'https://' + h.host;
+    if (!allowedOrigins.has(h.origin) && !ownPreview) return empty(403);
     headers['Access-Control-Allow-Origin'] = h.origin;
   }
   if (event.httpMethod === 'OPTIONS') {
     headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
-    headers['Access-Control-Allow-Headers'] = 'Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name';
+    headers['Access-Control-Allow-Headers'] = 'Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Poppy-Version, Poppy-Session';
     return empty(204);
   }
   if (event.httpMethod !== 'POST') {
