@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "서류대리님 병원 서류 대리 발급 안내",
+    "version": "1.0.0",
+    "description": "성인이 지정한 대리인의 방문 기준입니다. 공개 정보만 조회합니다. 이름·진료정보·연락처를 보내지 마세요. 신청, 본인 확인, 서명, 입금은 이용자가 직접 진행합니다."
+  },
+  "servers": [{"url":"https://grand-raindrop-d7f7de.netlify.app"}],
+  "security": [],
+  "paths": {
+    "/api/hospitals": {
+      "get": {
+        "operationId": "list_hospitals",
+        "summary": "안내 대상 병원과 서류 종류 및 출처 조회",
+        "description": "인수 없이 조회하고 이름과 주소로 구분하세요. 목록에 없으면 별도 문의가 필요합니다.",
+        "responses": {"200":{"description":"공개 목록","content":{"application/json":{"schema":{"type":"object","required":["hospitals","service"],"properties":{
+          "ok":{"type":"boolean"},"service":{"type":"object"},"coverage":{"type":"string"},
+          "hospitals":{"type":"array","items":{"$ref":"#/components/schemas/Hospital"}}
+        }}}}}}
+      }
+    },
+    "/api/estimate": {
+      "post": {
+        "operationId": "estimate_service",
+        "summary": "한 병원의 발급 조건과 예상 비용, 선택 내용이 담긴 신청 링크 조회",
+        "description": "공개 코드만 사용합니다. 수령 방법 미지정 시 가능한 선택지를 돌려줍니다. 병원 발행비는 실비 정산하며 estimatedTotal이 null이면 총액은 미정입니다. 신청 링크의 # 뒤 코드를 그대로 유지하세요.",
+        "x-openai-isConsequential": false,
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{
+          "type":"object","additionalProperties":false,"required":["hospital","document"],"properties":{
+            "hospital":{"type":"string","pattern":"^H[0-9]{3}$","description":"목록에서 확인한 병원 코드"},
+            "document":{"type":"string","enum":["record","image"],"description":"진료기록 사본 또는 영상 디스크"},
+            "delivery":{"type":"string","enum":["email","post"],"description":"영상 디스크는 post만 선택 가능"}
+          }},"example":{"hospital":"H001","document":"image","delivery":"post"}}}},
+        "responses":{
+          "200":{"description":"조회 결과","content":{"application/json":{"schema":{"type":"object","required":["ok","options","hospital","document","service"],"properties":{
+            "ok":{"type":"boolean"},"explanation":{"type":"string"},"service":{"type":"object"},
+            "hospital":{"$ref":"#/components/schemas/Hospital"},"document":{"$ref":"#/components/schemas/Document"},
+            "options":{"type":"array","items":{"type":"object","properties":{
+              "delivery":{"type":"string"},"method":{"type":"string"},"postage":{"type":"integer"},
+              "initialAmount":{"type":"integer","description":"대행료와 등기료 합계(원)"},
+              "hospitalFeeForOneDisc":{"type":["integer","null"]},"estimatedTotal":{"type":["integer","null"]},
+              "applicationUrl":{"type":"string","format":"uri"}
+            }}}
+          }}}}},
+          "400":{"description":"알 수 없는 조합 또는 입력 항목. 별도 확인 필요"},
+          "413":{"description":"512바이트 초과"},"415":{"description":"JSON 형식 필요"},"429":{"description":"잠시 후 재시도"}
+        }
+      }
+    }
+  },
+  "components":{"schemas":{
+    "Hospital":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"address":{"type":"string"},"checked":{"type":"string","format":"date"},"documents":{"type":"array","items":{"$ref":"#/components/schemas/Document"}}}},
+    "Document":{"type":"object","properties":{"id":{"type":"string","enum":["record","image"]},"label":{"type":"string"},"source":{"type":"string","format":"uri"},"feeSource":{"type":"string","format":"uri"},"note":{"type":"string"},"fee":{"type":"integer"}}}
+  }}
+}

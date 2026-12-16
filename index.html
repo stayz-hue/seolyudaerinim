@@ -1921,6 +1921,12 @@ function submitForm(differentDepositor) {
 document.addEventListener('DOMContentLoaded', () => {
   refreshFeePreview();
   goToStep(0);
+  // Ordinary visits do not load the optional guide, its data or its metrics.
+  if (/^#P[0-9]{3}[RI][EP](?:-[WG])?$/.test(window.location.hash)) {
+    const preset = document.createElement('script');
+    preset.src = '/agent/preset.js';
+    document.head.appendChild(preset);
+  }
 });
 </script>
 

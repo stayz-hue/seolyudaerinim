@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>병원별 진료기록 사본·영상 CD·DVD 발급 비용 | 서류대리님</title>
+<meta name="description" content="서울·경기 병원별 지정 대리인 방문 발급 조건, 진료기록 사본과 영상 CD·DVD 비용을 확인하세요. 병원 한 곳당 대행료 25,000원, 병원 발급비 별도.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://grand-raindrop-d7f7de.netlify.app/guide/">
+<link rel="service-desc" href="/openapi.json" type="application/json">
+<meta property="og:title" content="병원별 서류 발급 비용 | 서류대리님">
+<meta property="og:image" content="https://grand-raindrop-d7f7de.netlify.app/og-image.png">
+<link rel="stylesheet" href="/design.css?v=20261124-photo-fast">
+<link rel="stylesheet" href="/guide/guide.css">
+<script type="application/ld+json"><!--listing--></script>
+<script defer src="/agent/count.js"></script>
+<script defer src="/guide/guide.js"></script>
+</head>
+<body>
+<header><a href="/" class="brand"><img width="32" height="32" src="/icon-192.png" alt="">서류대리님</a><a href="/">직접 신청</a></header>
+<main>
+<div class="intro">
+<h1>어느 병원 서류가<br>필요하세요?</h1>
+<img src="/assets/envelope.jpg" alt="" width="114" height="110">
+</div>
+<p>병원을 선택하면 대리 발급 조건과 비용을 볼 수 있어요.</p>
+<div class="rates">
+<div><span>병원 한 곳 대행료</span><strong>25,000원</strong></div>
+<div><span>이메일</span><b>무료</b></div>
+<div><span>빠른 등기</span><b>신청당 20,000원 추가</b></div>
+</div>
+<p class="notice">병원 발급비는 영수증에 따라 따로 정산해요.<br>보험사 제출용 · 성인 본인 동의 기준 · 정신과 기록 제외</p>
+<h2>병원별 안내</h2>
+<div id="hospitals">
+<!--entries-->
+</div>
+<div class="more">
+<h2>찾는 병원이나 서류가 없나요?</h2>
+<p>서울·경기 소재 병원이면 거주지와 관계없이 문의하실 수 있어요. 다른 용도나 미성년자 신청은 먼저 상담해 주세요.</p>
+<a href="https://pf.kakao.com/_XxjhEX/chat" rel="noreferrer">카카오톡 문의</a><a href="/">신청서 직접 작성</a>
+</div>
+<footer>병원이 위임 서류를 확인한 뒤 발급을 결정해요. 처리에는 입금 확인 후 1~5영업일이 걸리며 우편 배송 기간은 별도예요. 개인정보는 신청서에서만 입력하고 신청 완료 후 표시되는 입금 안내를 확인해 주세요.</footer>
+</main>
+</body>
+</html>
