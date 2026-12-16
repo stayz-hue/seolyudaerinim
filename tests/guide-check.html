@@ -67,6 +67,12 @@ button.onclick=async()=>{
       check(value.initialAmount===70000 && !value.applicationUrl && value.estimates[0].postage===20000 && m.result?.structuredContent?.initialAmount===70000);
       return '70,000원 · 병원 발급비 별도';
     }),
+    verify('병원 선택 전 서류 유지',async()=>{
+      const value=await json('/api/plan',{document:'operation'});
+      const link=new URL(value.guideUrl);
+      check(value.document?.id==='operation'&&!value.applicationUrl&&link.pathname==='/guide/find/'&&link.hash==='#operation');
+      return '수술기록지 · 지점 선택 대기';
+    }),
     verify('보조 병원 목록',async()=>{
       const rows=await json('/agent/directory.json');
       check(rows.length===50 && rows.some(r=>r.id==='H011') && rows.some(r=>r.id==='H001'));
