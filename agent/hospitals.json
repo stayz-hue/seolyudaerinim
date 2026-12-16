@@ -1,0 +1,212 @@
+[
+  {
+    "id": "H001",
+    "name": "분당서울대학교병원",
+    "address": "경기도 성남시 분당구 구미로173번길 82",
+    "aliases": [
+      "분당서울대병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "병원 온라인 발급은 환자 본인·친족만 가능해요. 지정 대리인은 위임 서류를 갖춰 제증명 창구를 방문해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.snubh.org/personal/certi/imgCtfIssue.do",
+        "note": "영상은 온라인 신청을 받지 않아요. 지정 대리인이 구비서류를 가지고 제증명 통합창구에서 신청해요.",
+        "fee": 10000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H002",
+    "name": "국민건강보험공단일산병원",
+    "address": "경기도 고양시 일산동구 일산로 100",
+    "aliases": [
+      "국민건강보험 일산병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.nhimc.or.kr/conts/101004002000000.do",
+        "note": "지정 대리인은 PC로 미리 신청한 경우에도 병원을 방문해 수령해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.nhimc.or.kr/conts/101004003000000.do",
+        "note": "지정 대리인은 평일에 1층 서류·영상 발급창구를 방문해요. 뇌파검사 영상은 검사실에서 수령해요.",
+        "fee": 10000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H003",
+    "name": "인제대학교일산백병원",
+    "address": "경기도 고양시 일산서구 주화로 170",
+    "aliases": [
+      "일산백병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900016",
+        "note": "외래 기록은 지정 대리인이 서류영상발급센터에 구비서류를 제출해 신청해요. 입원 중에는 주치의 면담이 먼저예요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900017",
+        "note": "외래 영상은 지정 대리인이 서류영상발급센터에서 DVD로 받아요. 입원 중에는 주치의 면담이 필요해요.",
+        "fee": 20000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H004",
+    "name": "이화여자대학교의과대학부속목동병원",
+    "address": "서울특별시 양천구 안양천로 1071",
+    "aliases": [
+      "이대목동병원",
+      "이화여자대학교 목동병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://mokdong.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "지정 대리인이 2층 창구에서 신청해요. 동의서에 기간과 기록 종류를 구체적으로 적고 환자가 직접 서명해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://mokdong.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "지정 대리인이 서류를 갖춰 2층 의무기록 발급창구에 방문해요. 영상 종류와 촬영 날짜를 확인해 주세요.",
+        "fee": 10000,
+        "feeSource": "https://mokdong.eumc.ac.kr/m/guide/proofInfo.do"
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H005",
+    "name": "고려대학교의과대학부속구로병원",
+    "address": "서울특별시 구로구 구로동로 148",
+    "aliases": [
+      "고려대학교 구로병원",
+      "고대구로병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://guro.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+        "note": "대리인은 온라인으로 신청하더라도 B관 1층에서 구비서류를 확인받고 방문 수령해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://guro.kumc.or.kr/kr/reservation-issue/service/video-copy.do",
+        "note": "대리인은 환자가 직접 서명한 동의서와 위임장 등 구비서류를 가지고 방문해요. 병원은 영상 DVD 기준으로 안내해요.",
+        "fee": 20000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H007",
+    "name": "순천향대학교 부속 서울병원",
+    "address": "서울특별시 용산구 대사관로 59",
+    "aliases": [
+      "순천향대학교 서울병원",
+      "순천향대서울병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.schmc.ac.kr/seoul/contents.do?key=353",
+        "note": "사본만 필요하면 대리인이 본관 1층 창구에서 신청해요. 의학적 판단이 필요한 기록은 진료과 상담이 필요할 수 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.schmc.ac.kr/seoul/contents.do?key=353",
+        "note": "대리인이 위임 서류를 지참해 해당 진료과에 접수하고 수납한 뒤 본관 1층 영상의학과에서 받아요.",
+        "fee": 10000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H008",
+    "name": "강북삼성병원",
+    "address": "서울특별시 종로구 새문안로 29",
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6026",
+        "note": "지정 대리인은 환자가 직접 서명한 동의서와 위임장 등을 준비해요. 유전자검사 결과지는 별도 제한이 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=5902",
+        "note": "추가 진료나 상담이 필요 없는 외래 영상은 지정 대리인이 구비서류를 갖춰 A관 1층 영상의학과에 신청해요.",
+        "fee": 10000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H009",
+    "name": "가톨릭대학교 은평성모병원",
+    "address": "서울특별시 은평구 통일로 1021",
+    "aliases": [
+      "은평성모병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcep.or.kr/hospitalguide.issued_recod.sp",
+        "note": "환자가 동의서에 날짜와 발급 범위를 적고 직접 서명해야 해요. 대리인은 지하 2층 창구에서 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://www.cmcep.or.kr/hospitalguide.issued_clip.sp",
+        "note": "대리인이 구비서류를 지참해 지하 2층 영상복사 창구에서 신청해요. 병원은 영상 DVD 기준으로 안내해요.",
+        "fee": 20000
+      }
+    ],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "H010",
+    "name": "차의과학대학교분당차병원",
+    "address": "경기도 성남시 분당구 야탑로 59",
+    "aliases": [
+      "분당차병원"
+    ],
+    "documents": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://bundang.chamc.co.kr/appointment/certificate/record.cha",
+        "note": "외래 기록은 지정 대리인이 본원 2층 통합 제증명 창구에서 신청해요. 입원 중에는 퇴원 2~3일 전에 병동에 요청해야 해요."
+      }
+    ],
+    "checked": "2026-12-17"
+  }
+]

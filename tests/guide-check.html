@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>서류대리님 공개 안내 연결 점검</title>
+<style>body{font:16px/1.7 system-ui;max-width:620px;margin:40px auto;color:#302319;background:#fdfaf5;padding:0 22px}h1{font-size:25px}
+button{font:inherit;cursor:pointer;background:#724c28;color:white;border:0;border-radius:10px;padding:10px 20px}li{padding:6px 0}button:disabled{opacity:.6}a{color:#704724}</style>
+<script src="/agent/rules.js"></script></head><body>
+<h1>서류대리님 공개 안내 연결 점검</h1>
+<p>공개된 병원 목록과 예상 비용만 조회합니다. 접수·서명·입금 및 통계 전송은 실행하지 않습니다.</p>
+<button id="test">연결 확인</button><ol id="results" aria-live="polite"></ol><a href="/guide/?preview=1">병원별 안내 및 브라우저 도구 지원 확인</a>
+<script>
+const results=document.getElementById('results');
+const button=document.getElementById('test');
+const json=async (path,body)=>{
+  const options={cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000)};
+  if(body) Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify(body)});
+  const res=await fetch(path,options);
+  if(!res.ok) throw Error('HTTP '+res.status);
+  if(!res.headers.get('Content-Type')?.includes('application/json')) throw Error('JSON 응답 누락');
+  return res.json();
+};
+function check(cond){if(!cond)throw Error('응답 불일치');}
+button.onclick=async()=>{
+  button.disabled=true;
+  results.replaceChildren();
+  const verify=async(label,fn)=>{
+    const li=document.createElement('li');
+    results.append(li);
+    li.textContent=label+' 확인 중…';
+    try {const note=await fn();li.style.color='#27592e';li.textContent=label+' 통과'+(note?' · '+note:'');}
+    catch(err){li.style.color='#993b12';li.textContent=label+' 점검 필요 · '+err.message;}
+  };
+  const input={hospital:'H001',document:'image',delivery:'post'};
+  const rpc=(method,params)=>json('/mcp',{jsonrpc:'2.0',id:1,method,params});
+  const validate=q=>check(q?.ok && q.options[0].initialAmount===45000 && q.options[0].estimatedTotal===55000 && q.options[0].applicationUrl.endsWith('/#P001IP'));
+  await Promise.all([
+    verify('Poppy 안내 및 업무 범위',async()=>{
+      const manifest=await json('/.well-known/poppy.json');
+      check(manifest.organization.domain==='grand-raindrop-d7f7de.netlify.app'&&manifest.web.disabled);
+      check((await json('/poppy-tasks.json')).excluded_tasks.length>=4);
+      return manifest.organization.domain===location.hostname?'도메인 일치':'운영 주소 기준 미리보기';
+    }),
+    verify('OpenAPI',async()=>{check((await json('/openapi.json')).paths['/api/estimate'].post.operationId==='estimate_service');}),
+    verify('병원별 발급 안내',async()=>{
+      const data=await json('/api/hospitals');
+      const source=await json('/agent/hospitals.json');
+      check(data.ok && data.hospitals.length>0 && JSON.stringify(data.hospitals)===JSON.stringify(source));
+      return source.length+'곳';
+    }),
+    verify('비용 조회',async()=>validate(await json('/api/estimate',input))),
+    verify('MCP 연결과 도구 목록',async()=>{
+      const init=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'guide-check',version:'1'}});
+      check(init.result?.capabilities?.tools);
+      const list=await rpc('tools/list',{});
+      check(list.result?.tools?.length===2 && list.result.tools.every(t=>t.annotations.readOnlyHint));
+    }),
+    verify('MCP 비용과 신청 링크',async()=>{
+      const q=await rpc('tools/call',{name:'estimate_service',arguments:input});
+      validate(q.result?.structuredContent);
+    }),
+    verify('기존 병원 검색 실시간 대조',async()=>{
+      const hospitals=await json('/agent/hospitals.json');
+      const h=hospitals.find(v=>v.id===input.hospital);
+      const result=await json('/.netlify/functions/search?q='+encodeURIComponent(h.name));
+      check(createSeoryuGuide(hospitals).matchHospital(h,result.places));
+      return h.name;
+    })
+  ]);
+  button.disabled=false;
+};
+</script></body></html>
