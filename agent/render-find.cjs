@@ -82,10 +82,12 @@ function detail(h){
    if(!self&&!proxy)return '';
    const direct=self?'<p class="route">본인 발급</p><p>'+esc(self.note)+'</p>'+source(self.source,'병원에서 직접 확인','direct'):'';
    const assisted=proxy?'<p class="route">지정 대리인 방문</p><p>'+esc(proxy.note)+'</p>'+source(proxy.source,'대리 발급 조건')+(proxy.feeSource?' · '+source(proxy.feeSource,'수수료표'):''):'';
-   const fee=proxy?.fee?'<p class="caption">병원 발급비 1장 '+won(proxy.fee)+' 기준이에요. 매체와 장수에 따라 달라져요.</p>':'';
+   const one=options[0]?.estimates[0];
+   const fee=one?.estimatedTotal?'<p class="caption">서류대리님에 '+esc(short)+' 영상 한 장만 빠른 등기로 신청하면 <strong>첫 입금액은 '+won(one.initialAmount)+'</strong>이에요. 병원 발급비 '+won(one.hospitalFeeForOneDisc)+'을 별도로 정산하면 예상 합계는 '+won(one.estimatedTotal)+'이에요. 매체와 장수에 따라 달라져요. 송금 전 신청 완료 화면을 확인해 주세요.</p>':
+    proxy?.fee?'<p class="caption">병원 발급비 1장 '+won(proxy.fee)+' 기준이에요. 매체와 장수에 따라 달라져요.</p>':'';
    const pick=options.length?'<details class="apply"><summary>대행이 필요하다면</summary><p>병원에서 위임 서류를 받는 방식을 먼저 확인하세요. 수령 방법은 아래 비용 계산에서 바꿀 수 있어요. 원본을 요구하면 전자서명만으로 진행하기 어려울 수 있어요.</p>'+
     '<p>'+source(service.inquiryUrl,'서류대리님에 조건 문의')+'</p><div class="choices">'+options.map(o=>'<a class="use" href="/'+new URL(o.applicationUrl).hash+'-W">'+(o.delivery==='email'?'이메일':'빠른 등기')+' '+won(o.initialAmount)+'</a>').join('')+'</div>'+
-    '<p class="caption">한 병원 기준 · 병원 발급비 별도'+(options[0].estimates[0].estimatedTotal?' · 한 장 포함 예상 '+won(options[0].estimates[0].estimatedTotal):'')+'</p></details>':'';
+    '<p class="caption">한 병원 기준 · 병원 발급비 별도</p></details>':'';
    return '<section class="doc" id="'+d.id+'"><h3>'+esc(d.label)+'</h3>'+direct+assisted+fee+pick+'</section>';
  }
  const list=cases.map(block).join('\n');

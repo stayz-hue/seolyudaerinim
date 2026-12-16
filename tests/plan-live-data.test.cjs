@@ -237,3 +237,21 @@ test('private inputs and unsupported selections produce no links, preview stays 
   assert.equal(p.proxy.source,plan(first).proxy.source);
   assert.deepEqual(asJSON(browser.posted.at(-1)),first);
 });
+
+test('single disc text separates first payment from later hospital cost before opening application details',()=>{
+  const won=n=>n.toLocaleString('ko-KR')+'원';
+  let total=0;
+  for(const h of directory) {
+    if(!facts[h.id].verified)continue;
+    const html=readFileSync(require.resolve('../guide/find/'+h.id.toLowerCase()+'/index.html'),'utf8');
+    const p=plan({...first,hospital:h.id}),q=p.estimates[0];
+    if(!p.applicationUrl||q.estimatedTotal==null){assert.ok(!html.includes('첫 입금액은'));continue;}
+    const text=html.split('id="image">')[1].split('<details')[0].replace(/<[^>]*>/g,'');
+    assert.ok(text.includes('첫 입금액은 '+won(q.initialAmount)));
+    assert.ok(text.includes('병원 발급비 '+won(q.hospitalFeeForOneDisc)));
+    assert.ok(text.includes('예상 합계는 '+won(q.estimatedTotal)));
+    assert.equal(q.initialAmount+q.hospitalFeeForOneDisc,q.estimatedTotal);
+    total++;
+  }
+  assert.equal(total,catalog().hospitals.filter(h=>h.documents.some(d=>d.id==='image'&&Number.isInteger(d.fee))).length);
+});
