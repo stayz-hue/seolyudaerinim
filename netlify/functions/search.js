@@ -33,10 +33,23 @@ exports.handler = async (event) => {
       'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=' + (places.length ? 21600 : 30)
     }, { ok: true, places });
   } catch (err) {
-    console.error('[병원 검색 실패]', err.message);
-    return resp(headers, { ok: false, error: '병원 검색에 실패했습니다' }, 503);
+    // Never log provider payloads, request URLs, API keys or search terms.
+    const reason = errorCategory(err);
+    console.error('[병원 검색 실패]', reason);
+    return resp(headers, { ok: false, error: '병원 검색에 실패했습니다', reason }, 503);
   }
 };
+
+function errorCategory(err) {
+  if (err?.name === 'TimeoutError' || err?.name === 'AbortError') return 'timeout';
+  if (err instanceof SyntaxError) return 'format';
+  const text = String(err?.message || '');
+  if (text === 'HIRA HTTP 429' || /^HIRA resultCode (22|20)$/.test(text)) return 'capacity';
+  if (/^HIRA HTTP /.test(text)) return 'provider_http';
+  if (/^HIRA resultCode /.test(text)) return 'provider_reply';
+  if (/^HIRA (response|hospital) /.test(text)) return 'format';
+  return 'unavailable';
+}
 
 function resp(headers, data, statusCode = 200) {
   return { statusCode, headers, body: JSON.stringify(data) };
