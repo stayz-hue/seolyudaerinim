@@ -247,6 +247,10 @@ test('single disc text separates first payment from later hospital cost before o
     const p=plan({...first,hospital:h.id}),q=p.estimates[0];
     if(!p.applicationUrl||q.estimatedTotal==null){assert.ok(!html.includes('첫 입금액은'));continue;}
     const text=html.split('id="image">')[1].split('<details')[0].replace(/<[^>]*>/g,'');
+    const block=html.split('id="image">')[1].split('</section>')[0];
+    assert.ok(block.includes('id="single-disc"'));
+    assert.ok(block.includes('영상 디스크는 빠른 등기로만'));
+    assert.ok(!block.includes('수령 방법은 아래'));
     assert.ok(text.includes('첫 입금액은 '+won(q.initialAmount)));
     assert.ok(text.includes('병원 발급비 '+won(q.hospitalFeeForOneDisc)));
     assert.ok(text.includes('예상 합계는 '+won(q.estimatedTotal)));

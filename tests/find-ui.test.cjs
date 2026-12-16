@@ -144,3 +144,22 @@ test('document-first plans keep each selection from POST through the finder and 
    assert.equal(p.next,'inquire');
  }
 });
+
+test('disc-only single hospital example is hidden on multi-hospital quotes and restored on reset',()=>{
+ const fields={kind:{options:[{value:'image'}]},via:{value:'email'},count:{value:'1'},estimate:{dataset:{rate:'25000',post:'20000'}},quote:{},methods:{children:[]},tip:{},question:{},missing:{},'single-disc':{},'multi-note':{}};
+ for(const c of Object.values(fields))c.addEventListener=(key,fn)=>{c[key]=fn;};
+ const document={getElementById:k=>fields[k],querySelectorAll:()=>[],addEventListener(){}};
+ const window={seoryuView:require('../agent/view-state.js'),addEventListener(){}};
+ fields.kind.selectedOptions=[{textContent:'영상'}];
+ require('node:vm').runInNewContext(fs.readFileSync(require.resolve('../guide/find.js'),'utf8'),
+  {document,window,location:new URL('https://example.org/#image~2P'),URL,URLSearchParams,fetch:async()=>({json:async()=>[]})});
+ for(const n of [2,1,3,1]){
+   fields.count.value=String(n);
+   fields.count.change();
+   assert.equal(fields['single-disc'].hidden,n!==1);
+   assert.equal(fields['multi-note'].hidden,n===1);
+   assert.equal(fields.via.disabled,true);
+   assert.equal(fields.via.value,'post');
+   assert.ok(fields.quote.textContent.includes((25000*n+20000).toLocaleString('ko-KR')+'원'));
+ }
+});

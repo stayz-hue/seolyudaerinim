@@ -19,6 +19,7 @@
     via.disabled=discs;
     const fee=Number(count.value)*Number(calc.dataset.rate),post=via.value==='post'?Number(calc.dataset.post):0;
     id('quote').textContent='대행료 '+won(fee)+' + 배송료 '+won(post)+'\n예상 선입금액 '+won(fee+post);
+    if(id('single-disc'))id('single-disc').hidden=count.value!=='1';
     if(id('multi-note'))id('multi-note').hidden=count.value==='1';
     for(const e of choices){
       for(const a of e.querySelectorAll('.use')){
