@@ -6,7 +6,7 @@ button{font:inherit;cursor:pointer;background:#724c28;color:white;border:0;borde
 <script src="/agent/rules.js"></script></head><body>
 <h1>서류대리님 공개 안내 연결 점검</h1>
 <p>공개된 병원 목록과 예상 비용만 조회합니다. 접수·서명·입금 및 통계 전송은 실행하지 않습니다.</p>
-<button id="test">연결 확인</button><ol id="results" aria-live="polite"></ol><a href="/guide/?analytics=off">병원별 안내 보기</a>
+<button id="test">연결 확인</button><ol id="results" aria-live="polite"></ol><a href="/guide/?preview=1">병원별 안내 및 브라우저 도구 지원 확인</a>
 <script>
 const results=document.getElementById('results');
 const button=document.getElementById('test');
@@ -57,7 +57,7 @@ button.onclick=async()=>{
       const q=await rpc('tools/call',{name:'estimate_service',arguments:input});
       validate(q.result?.structuredContent);
     }),
-    verify('병원 이름·주소 실시간 대조',async()=>{
+    verify('기존 병원 검색 실시간 대조',async()=>{
       const hospitals=await json('/agent/hospitals.json');
       const h=hospitals.find(v=>v.id===input.hospital);
       const result=await json('/.netlify/functions/search?q='+encodeURIComponent(h.name));

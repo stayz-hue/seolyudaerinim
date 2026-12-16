@@ -119,6 +119,7 @@ test('supported browser agents see only the two public operations and reject ext
     if (variant==='absent') {assert.equal(Object.keys(tools).length,0);continue;}
     assert.deepEqual(Object.keys(tools),['list_hospitals','estimate_service']);
     assert.ok(Object.values(tools).every(t=>t.annotations.readOnlyHint));
+    assert.ok(Object.values(tools).every(t=>t.naturalLanguageProperties.outputSchema.type==='object'));
     assert.equal((await tools.list_hospitals.execute()).hospitals.length,hospitals.length);
     assert.equal((await tools.list_hospitals.execute({extra:'forbidden'})).ok,false);
     const args={hospital:'H001',document:'image',delivery:'post'};
