@@ -107,3 +107,33 @@ test('metrics allow only anonymous counters and honor privacy/QA flags',()=>{
     }
   }
 });
+
+test('supported browser agents see only the two public operations and reject extra arguments',async()=>{
+  for (const variant of ['document','window','absent']) {
+    const tools={};
+    const registry={registerTool:t=>{ tools[t.name]=t; }};
+    const document={modelContext:variant==='document'?registry:null};
+    const window={toolManager:variant==='window'?registry:null,addEventListener(){}};
+    await vm.runInNewContext(read('guide/tools.js'),{window,document,navigator:{},AbortController,URL,location:{origin:'https://preview.example'},
+      fetch:async p=>({json:async()=>JSON.parse(read(p.slice(1)))}),createSeoryuGuide:require('../agent/rules.js')});
+    if (variant==='absent') {assert.equal(Object.keys(tools).length,0);continue;}
+    assert.deepEqual(Object.keys(tools),['list_hospitals','estimate_service']);
+    assert.ok(Object.values(tools).every(t=>t.annotations.readOnlyHint));
+    assert.equal((await tools.list_hospitals.execute()).hospitals.length,hospitals.length);
+    assert.equal((await tools.list_hospitals.execute({extra:'forbidden'})).ok,false);
+    const args={hospital:'H001',document:'image',delivery:'post'};
+    const estimate=await tools.estimate_service.execute(args);
+    assert.equal(estimate.options[0].applicationUrl,'https://preview.example/#P001IP');
+    assert.equal((await tools.estimate_service.execute({...args,extra:'forbidden'})).ok,false);
+  }
+});
+test('visible questions match the published FAQ, each listed hospital has a real section',()=>{
+  const html=read('guide/index.html');
+  const [listing,faq]=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+  assert.equal(listing.mainEntity.itemListElement.length,hospitals.length);
+  assert.equal(faq.mainEntity.length,4);
+  for(const q of faq.mainEntity){
+    assert.ok(html.includes('<summary>'+q.name+'</summary>'));
+    assert.ok(html.includes('<p>'+q.acceptedAnswer.text+'</p>'));
+  }
+});

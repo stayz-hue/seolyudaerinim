@@ -16,6 +16,8 @@
 <script type="application/ld+json"><!--listing--></script>
 <script defer src="/agent/count.js"></script>
 <script defer src="/guide/guide.js"></script>
+<script defer src="/agent/rules.js"></script>
+<script defer src="/guide/tools.js"></script>
 </head>
 <body>
 <header><a href="/" class="brand"><img width="32" height="32" src="/icon-192.png" alt="">서류대리님</a><a href="/">직접 신청</a></header>
@@ -32,15 +34,23 @@
 </div>
 <p class="notice">병원 발급비는 영수증에 따라 따로 정산해요.<br>보험사 제출용 · 성인 본인 동의 기준 · 정신과 기록 제외</p>
 <h2>병원별 안내</h2>
+<p class="hint">수령 방법을 누르면 신청서에 옮길 내용을 확인할 수 있어요.</p>
 <div id="hospitals">
 <!--entries-->
+</div>
+<div class="faq">
+<h2>신청 전 자주 묻는 질문</h2>
+<details><summary>제가 병원에 안 가도 진료기록을 받을 수 있나요?</summary><p>본인이 동의하고 서명할 수 있는 성인이라면 지정한 대리인이 위임 서류를 갖춰 병원에 방문할 수 있어요. 병원마다 발급 범위가 달라요. 위 목록에서 해당 병원의 안내를 먼저 확인해 주세요. 새 진단서 발급은 이 안내에 포함되지 않아요.</p></details>
+<details><summary>MRI나 CT 영상 CD도 이메일로 받을 수 있나요?</summary><p>서류대리님은 실물 CD와 DVD를 빠른 등기로 보내드려요. 한 장의 발급 비용은 병원별로 다릅니다. 진료기록 사본만 필요하면 이메일 수령을 선택하실 수 있어요.</p></details>
+<details><summary>여러 병원에 신청하면 등기료도 여러 번 내나요?</summary><p>한 번에 신청하면 등기료는 한 번만 붙어요. 두 병원에 빠른 등기로 신청하면 대행료 50,000원과 등기료 20,000원을 합해 70,000원이에요. 병원 발급비는 별도예요.</p></details>
+<details><summary>언제 입금하면 되나요?</summary><p>신청서를 작성하고 입금자 명의를 선택한 뒤, 신청 완료 화면의 금액과 입금자명을 확인하고 계좌로 입금해 주세요. 병원 발급비는 나중에 영수증을 확인하고 정산해요.</p></details>
 </div>
 <div class="more">
 <h2>찾는 병원이나 서류가 없나요?</h2>
 <p>서울·경기 소재 병원이면 거주지와 관계없이 문의하실 수 있어요. 다른 용도나 미성년자 신청은 먼저 상담해 주세요.</p>
 <a href="https://pf.kakao.com/_XxjhEX/chat" rel="noreferrer">카카오톡 문의</a><a href="/">신청서 직접 작성</a>
 </div>
-<footer>병원이 위임 서류를 확인한 뒤 발급을 결정해요. 처리에는 입금 확인 후 1~5영업일이 걸리며 우편 배송 기간은 별도예요. 개인정보는 신청서에서만 입력하고 신청 완료 후 표시되는 입금 안내를 확인해 주세요.</footer>
+<footer>병원이 위임 서류를 확인한 뒤 발급을 결정해요. 처리에는 입금 확인 후 1~5영업일이 걸리며 우편 배송 기간은 별도예요. 개인정보는 신청서에서만 입력해 주세요. 이 안내에서는 병원명이나 개인 식별 정보 없이 단계별 이용 횟수만 집계해요.</footer>
 </main>
 </body>
 </html>

@@ -23,7 +23,12 @@ const entries = sorted.map(h => '<details name="hospital" id="'+h.id+'"><summary
   '<p class="review">'+h.checked+' 병원 안내 확인</p></div></details>').join('\n');
 const listing = {'@context':'https://schema.org','@type':'CollectionPage',name:'병원별 서류 대리 발급 안내',url:service.guideUrl,
   mainEntity:{'@type':'ItemList', itemListElement:sorted.map((h,i)=>({'@type':'ListItem',position:i+1,name:h.name,url:service.guideUrl+'#'+h.id}))}};
-const html = fs.readFileSync(path.join(__dirname,'guide.template.txt'),'utf8').replace('<!--listing-->',JSON.stringify(listing)).replace('<!--entries-->',entries);
+const template = fs.readFileSync(path.join(__dirname,'guide.template.txt'),'utf8');
+const questions = [...template.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)].map(([,name,text])=>({
+  '@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}
+}));
+const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions};
+const html = template.replace('<!--listing-->',JSON.stringify([listing,faq])).replace('<!--entries-->',entries);
 const out=path.join(__dirname,'../guide/index.html');
 if (process.argv.includes('--check')) require('node:assert/strict').equal(fs.readFileSync(out,'utf8'),html);
 else fs.writeFileSync(out,html);

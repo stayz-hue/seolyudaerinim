@@ -40,3 +40,8 @@ section{padding:19px;border:1px solid var(--line);background:#fffefb;border-radi
 .more a{display:inline-block;margin:14px 20px 0 0}
 footer{border-top:1px solid var(--line);padding-top:22px;margin-top:30px;color:var(--copy)}
 @media(max-width:375px){body{padding-inline:16px}section{padding:14px}.use{font-size:15px}.intro{margin-top:24px}summary{gap:6px}}
+
+.intro img{border-radius:18px}
+.hint{font-size:15px;margin:0 0 12px}
+.faq summary{justify-content:space-between;font-size:17px;min-height:56px}
+.faq details p{padding:0 8px 18px 0;font-size:16px}

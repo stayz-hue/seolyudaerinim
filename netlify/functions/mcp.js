@@ -16,7 +16,7 @@ const allowedOrigins = new Set([
   'https://grand-raindrop-d7f7de.netlify.app',
   'https://seoryu-daerinim.daeriseo.chatgpt.site',
   'https://chatgpt.com', 'https://claude.ai', 'https://gemini.google.com',
-  'https://muse.ai', 'https://playmcp.kakao.com',
+  'https://muse.ai', 'https://playmcp.kakao.com', 'https://pickle.com', 'https://www.pickle.com',
 ]);
 const toolInfo = {
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -28,12 +28,12 @@ const deliveries = ['post', 'email'];
 const tools = [
   {
     ...toolInfo, name: 'list_hospitals', title: '병원과 서류 목록 조회',
-    description: '서류대리님이 안내하는 병원별 공개 코드, 주소와 서류 종류를 조회합니다. 목록에 없는 병원은 별도 확인이 필요합니다.',
+    description: '서울·경기 병원에 직접 가기 어려워 진료기록 사본이나 MRI·CT 영상 CD·DVD를 대신 받을 수 있는지 물을 때 사용합니다. 이름과 주소, 서류 종류, 병원 안내 출처를 반환합니다. 목록에 없으면 별도 확인이 필요합니다.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
     ...toolInfo, name: 'estimate_service', title: '서류 발급 대행 비용 조회',
-    description: '병원 한 곳의 서류 발급 대행 조건, 예상 비용과 신청 링크를 조회합니다. 발급 확정이나 신청 접수, 입금 처리는 하지 않습니다.',
+    description: '특정 병원의 진료기록 사본·영상 대리 발급 비용이나 수령 방법을 물을 때 사용합니다. 한 곳의 대행료·등기료·병원 발급비를 구분하고, 이용자가 직접 확인할 신청 링크를 반환합니다. 신청이나 입금은 처리하지 않습니다.',
     inputSchema: {
       type: 'object', additionalProperties: false, required: ['hospital', 'document'],
       properties: {
