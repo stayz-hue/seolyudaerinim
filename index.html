@@ -772,7 +772,7 @@ canvas#signaturePad1{
           </div>
           </div>
         </section>
-        <a href="/guide/find/" style="display:block;padding:12px 2px 16px;text-align:center;font-size:16px;color:var(--sd-brand);text-underline-offset:4px">우리 병원 발급 방법과 비용 먼저 보기 →</a>
+        <a id="openFinder" href="/guide/find/" style="display:block;padding:12px 2px 16px;text-align:center;font-size:16px;color:var(--sd-brand);text-underline-offset:4px">우리 병원 발급 방법과 비용 먼저 보기 →</a>
         <details class="sd-home-guide">
           <summary class="sd-guide-toggle">이용 안내<svg class="sd-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg></summary>
           <div class="sd-guide-content">
@@ -1978,6 +1978,11 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshFeePreview();
   goToStep(0);
   // Ordinary visits do not load the optional guide, its data or its metrics.
+  const guideFlags = new URLSearchParams(location.search);
+  if (guideFlags.getAll('analytics').includes('off') || guideFlags.getAll('preview').includes('1')) {
+    const finderEntry = document.getElementById('openFinder');
+    if (finderEntry) finderEntry.href='/guide/find/?analytics=off';
+  }
   if (/^#(?:P[0-9]{3}[RI]|D[0-9]{3}-(?:first|progress|summary|operation|test|pathology|report|receipt|detail|diagnosis|discharge|visit|surgery)-)[EP](?:-[WG])?$/.test(window.location.hash)) {
     const preset = document.createElement('script');
     preset.src = '/agent/preset.js';

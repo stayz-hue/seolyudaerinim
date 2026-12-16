@@ -37,7 +37,7 @@ function page(sub,label,description,body,item){
  '<meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+'/og-image.png">'+
  '<link rel="service-desc" href="/openapi.json" type="application/json">'+css+
  '<script type="application/ld+json">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script>'+
- '<script defer src="/agent/count.js"></script><script defer src="/agent/local-search.js"></script><script defer src="/guide/find.js"></script></head>\n<body>'+
+ '<script defer src="/agent/count.js"></script><script defer src="/agent/local-search.js"></script><script defer src="/agent/view-state.js"></script><script defer src="/guide/find.js"></script></head>\n<body>'+
  '<header><a href="/" class="brand"><img src="/icon-192.png" width="32" height="32" alt="">서류대리님</a><a href="'+(sub?home:'/guide/')+'">'+(sub?'병원 다시 찾기':'신청 전 확인')+'</a></header>\n<main>'+body+
  '<footer>서울·경기 병원 서류 대행 서비스 서류대리님이 정리한 안내입니다. 병원이 최종 발급 여부를 결정해요. 정신과 진료기록은 취급하지 않아요. 이 화면이나 AI에 신분증·진료 내용을 입력하지 마세요.<nav><a href="/">사업자 정보·개인정보처리방침</a> '+source(service.inquiryUrl,'문의·정보 정정')+'</nav></footer></main></body></html>\n';
  output.set('guide/find/'+sub+'index.html',html);
@@ -49,7 +49,7 @@ function costs(){
  '<div class="fields interactive" hidden><label>서로 다른 병원 수<select id="count">'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'곳</option>').join('')+'</select></label>'+
  '<label>수령 방법<select id="via"><option value="email">이메일</option><option value="post">빠른 등기</option></select></label></div>'+
  '<output id="quote" aria-live="polite">한 곳 기준 이메일 25,000원 · 빠른 등기 45,000원</output>'+
- '<p class="caption">대행이 가능할 때의 예상 금액이에요. 빠른 등기는 한 신청에 20,000원을 한 번만 더해요. 영상 디스크는 등기로만 보내드려요. 병원 발급비는 영수증 기준으로 별도 정산해요.</p></section>'+
+ '<p class="caption">서류대리님 대행료와 배송료를 합친 금액이에요. 발급 가능 여부는 따로 확인해 주세요. 빠른 등기는 한 신청에 20,000원을 한 번만 더해요. 영상 디스크는 등기로만 보내드려요. 병원 발급비는 영수증 기준으로 별도 정산해요.</p></section>'+
  '<p>입금은 신청을 마친 뒤 안내에 따라 진행해 주세요. 입금 확인 후 1~5영업일이 걸려요. 우편 배송 기간은 별도예요.</p>';
 }
 const glossary=docs.map(d=>'<details id="doc-'+d.id+'"><summary>'+esc(d.label)+'</summary><p>'+esc(d.tip)+'</p></details>').join('\n');
@@ -83,7 +83,7 @@ function detail(h){
    const direct=self?'<p class="route">본인 발급</p><p>'+esc(self.note)+'</p>'+source(self.source,'병원에서 직접 확인','direct'):'';
    const assisted=proxy?'<p class="route">지정 대리인 방문</p><p>'+esc(proxy.note)+'</p>'+source(proxy.source,'대리 발급 조건')+(proxy.feeSource?' · '+source(proxy.feeSource,'수수료표'):''):'';
    const fee=proxy?.fee?'<p class="caption">병원 발급비 1장 '+won(proxy.fee)+' 기준이에요. 매체와 장수에 따라 달라져요.</p>':'';
-   const pick=options.length?'<details class="apply"><summary>대행이 필요하다면</summary><p>병원에서 위임 서류를 받는 방식을 먼저 확인하세요. 원본을 요구하면 전자서명만으로 진행하기 어려울 수 있어요.</p>'+
+   const pick=options.length?'<details class="apply"><summary>대행이 필요하다면</summary><p>병원에서 위임 서류를 받는 방식을 먼저 확인하세요. 수령 방법은 아래 비용 계산에서 바꿀 수 있어요. 원본을 요구하면 전자서명만으로 진행하기 어려울 수 있어요.</p>'+
     '<p>'+source(service.inquiryUrl,'서류대리님에 조건 문의')+'</p><div class="choices">'+options.map(o=>'<a class="use" href="/'+new URL(o.applicationUrl).hash+'-W">'+(o.delivery==='email'?'이메일':'빠른 등기')+' '+won(o.initialAmount)+'</a>').join('')+'</div>'+
     '<p class="caption">한 병원 기준 · 병원 발급비 별도'+(options[0].estimates[0].estimatedTotal?' · 한 장 포함 예상 '+won(options[0].estimates[0].estimatedTotal):'')+'</p></details>':'';
    return '<section class="doc" id="'+d.id+'"><h3>'+esc(d.label)+'</h3>'+direct+assisted+fee+pick+'</section>';
@@ -94,7 +94,7 @@ function detail(h){
  const lead=first?docs.find(d=>d.id===first.id).label+' · '+first.note:f.note;
  const mark='확인한 발급 방법';
  const heading=short+' 서류 발급';
- const about=f.proxy.some(d=>d.id==='image')?'진료기록 사본·영상 CD 발급':'진료기록과 서류 발급';
+ const about=f.proxy.concat(f.self).some(d=>d.id==='image')?'진료기록 사본·영상 디스크 발급':'진료기록과 서류 발급';
  const text=short+' '+about+' 안내. '+lead+' 서류대리님 대행료와 병원 위임 조건을 함께 확인하세요.';
  page(h.id.toLowerCase()+'/',short+' '+about+' 방법',text,
  '<p class="eyebrow">'+address(h)+' · '+f.checked+' 확인</p><h1>'+esc(heading)+'</h1><p class="subtitle">'+esc(h.name)+'<br>'+esc(h.address)+'</p>'+
@@ -103,7 +103,7 @@ function detail(h){
  '<div class="interactive panel" hidden>'+selectDoc('서류 전체 보기')+'<p id="tip"></p></div>'+
  '<div id="methods">'+list+'</div><section id="question" '+(other.length?'':'hidden')+'><h3>병원에 먼저 물어볼 서류</h3><p id="missing">'+other.map(p=>p.document.label).join(' · ')+'</p>'+
  '<p>발급 범위와 수령 방법을 아직 확인하지 못했어요. 병원에 “이 서류를 본인이 온라인으로 받을 수 있나요? 대리인 방문 시 자필 원본이 필요한가요?”라고 확인해 주세요.</p></section>'+
- '<h2>방문이 어렵다면</h2>'+common+'<p>동의서와 위임장의 자필서명·원본 조건을 먼저 확인하세요. 병원의 지정 대리인 안내만으로 전자서명 접수가 보장되지는 않아요.</p>'+
+ '<p id="multi-note" hidden>여러 병원을 선택했어요. 각 지점의 발급 조건을 확인한 뒤 한 신청서에서 병원을 추가해 주세요. 등기료는 한 번만 계산해요.</p><h2>방문이 어렵다면</h2>'+common+'<p>동의서와 위임장의 자필서명·원본 조건을 먼저 확인하세요. 병원의 지정 대리인 안내만으로 전자서명 접수가 보장되지는 않아요.</p>'+
  '<nav>'+source(service.inquiryUrl,'서류대리님에 가능 여부 문의','inquire')+'</nav>'+costs()+
  '<nav><a href="'+home+'">다른 병원 찾기</a><a href="'+home+'#docs">서류 이름 구분하기</a></nav>',
  {dateModified:f.checked,about:{'@type':'Hospital',name:h.name,address:h.address},citation:[...new Set([f.url,...f.self.concat(f.proxy).map(d=>d.source)])]});

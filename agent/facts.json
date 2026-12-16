@@ -133,6 +133,16 @@
         "id": "diagnosis",
         "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
         "note": "병원 온라인 제증명 메뉴에서 기존 진단서를 재발급해요."
+      },
+      {
+        "id": "first",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "본인은 온라인에서 초진·재진 기록과 검사결과지를 신청할 수 있어요. 영상 DVD는 방문이 필요해요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "본인은 온라인에서 초진·재진 기록과 검사결과지를 신청할 수 있어요. 영상 DVD는 방문이 필요해요."
       }
     ],
     "proxy": [
@@ -811,6 +821,11 @@
     "self": [
       {
         "id": "record",
+        "source": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "본인은 최근 10년 이내 진료기록과 검사결과를 온라인으로 신청해 PDF로 받을 수 있어요. 입원 중인 환자는 병동에 신청해요."
+      },
+      {
+        "id": "test",
         "source": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
         "note": "본인은 최근 10년 이내 진료기록과 검사결과를 온라인으로 신청해 PDF로 받을 수 있어요. 입원 중인 환자는 병동에 신청해요."
       }

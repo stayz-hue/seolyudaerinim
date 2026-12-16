@@ -2,6 +2,7 @@
 const directory=require('./directory.json');
 const facts=require('./facts.json');
 const docs=require('./documents.json').map(([id,label,tip])=>({id,label,tip}));
+const {encode}=require('./view-state.js');
 const {catalog,quote}=require('./service.cjs');
 const {service}=catalog();
 const root=service.guideUrl+'find/';
@@ -22,7 +23,7 @@ function plan(input){
     conditions:'신분증·동의서·위임장 등은 해당 병원 안내를 확인하세요. 전자서명 인정 여부와 원본 제출 조건은 별도 확인이 필요해요.'});
   const route=d=>({id:d.id,label:d.label,self:fact.self.some(x=>x.id===d.id),proxy:fact.proxy.some(x=>x.id===d.id)});
   if(!doc)return {...info,documents:docs.map(route),message:'self는 본인 발급 안내, proxy는 지정대리인 안내가 확인된 경우예요. 표시가 없으면 병원 확인이 필요해요. 업체의 발급을 보장하지 않아요.'};
-  if(fact.verified)info.guideUrl+='#'+doc.id;
+  if(fact.verified)info.guideUrl+='#'+encode({kind:doc.id,count,via:delivery||'email'});
   const self=fact.self.find(x=>x.id===doc.id)||null,proxy=fact.proxy.find(x=>x.id===doc.id)||null;
   const method=delivery??(doc.id==='image'?'post':null);
   const fee=service.servicePerHospital*count;

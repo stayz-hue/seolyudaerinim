@@ -6,15 +6,25 @@
   const quiet=query.getAll('preview').includes('1')||query.getAll('analytics').includes('off');
   const ref=location.hash==='#guide'||location.hash.endsWith('-G')?'guide':'web';
   const countEvent=type=>{if(!quiet)window.seoryuCount?.(type,ref)};
+  const selection=window.seoryuView;
+  if(!selection)return;
+  const codes=Array.from(kind.options).map(o=>o.value);
+  let preferredVia=via.value;
+  const hashState=()=>selection.encode({kind:kind.value,count:Number(count.value),via:preferredVia,source:ref});
   const choices=Array.from(document.querySelectorAll('.apply'));
   const won=n=>n.toLocaleString('ko-KR')+'원';
   function estimate(){
     const discs=kind.value==='image';
-    if(discs)via.value='post';
+    via.value=discs?'post':preferredVia;
     via.disabled=discs;
     const fee=Number(count.value)*Number(calc.dataset.rate),post=via.value==='post'?Number(calc.dataset.post):0;
-    id('quote').textContent='대행료 '+won(fee)+' + 배송료 '+won(post)+'\n처음 안내받는 금액 '+won(fee+post);
+    id('quote').textContent='대행료 '+won(fee)+' + 배송료 '+won(post)+'\n예상 선입금액 '+won(fee+post);
+    if(id('multi-note'))id('multi-note').hidden=count.value==='1';
     for(const e of choices){
+      for(const a of e.querySelectorAll('.use')){
+        const byPost=a.hash.replace(/-[GW]$/,'').endsWith('P');
+        a.hidden=kind.value!==''&&byPost!==(via.value==='post');
+      }
       e.hidden=count.value!=='1';
       if(e.hidden)e.open=false;
     }
@@ -41,7 +51,7 @@
       let total=0;
       for(const li of list.children){
         const h=directory?.find(x=>x.id===li.id);
-        const text=[li.textContent,h?.name,...(h?.aliases||[]),h?.address].join(' ');
+        const text=[li.querySelector('.entry,.hold')?.textContent,h?.name,...(h?.aliases||[]),h?.address].join(' ');
         const match=!input||matches?.has(h?.address)||clean(text).includes(clean(input));
         li.hidden=!match||!!(area&&area!==li.dataset.area);
         if(li.hidden)continue;
@@ -49,7 +59,7 @@
         const a=li.querySelector('.entry'),tag=li.querySelector('.tag');
         if(!a)continue;
         const self=li.dataset.self.split(' ').includes(key),proxy=li.dataset.proxy.split(' ').includes(key);
-        a.hash=key?key+(ref==='guide'?'-G':''):(ref==='guide'?'guide':'');
+        a.hash=hashState();
         tag.hidden=!key;
         tag.textContent=!key?'':self&&proxy?'본인 발급 · 대리인 방문 안내':self?'본인 발급 안내':proxy?'대리인 방문 안내':'병원에 확인이 필요해요';
       }
@@ -65,7 +75,9 @@
   function init(){
     const frag=location.hash.slice(1).replace(/-G$/,'');
     if(!list){
-      kind.value=Array.from(kind.options).some(o=>o.value===frag)?frag:'';
+      const state=selection.read(location.hash,codes);
+      if(state){kind.value=state.kind;count.value=String(state.count);preferredVia=state.via;}
+      else if(!frag){kind.value='';count.value='1';preferredVia='email';}
     }else if(frag.startsWith('doc-')&&id(frag)?.tagName==='DETAILS')id(frag).open=true;
     refresh();
   }
@@ -74,14 +86,21 @@
   if(list){
     get('directory').then(data=>{if(Array.isArray(data)){directory=data;refresh();}});
     id('find').addEventListener('input',refresh);id('area').addEventListener('change',refresh);
-    id('reset').onclick=()=>{id('find').value='';id('area').value='';kind.value='';refresh();id('find').focus();};
+    id('reset').onclick=()=>{id('find').value='';id('area').value='';kind.value='';preferredVia='email';count.value='1';refresh();id('find').focus();};
   }
   get('documents').then(data=>{if(Array.isArray(data)){tips=data;refresh();}});
   kind.addEventListener('change',()=>{
     refresh();
-    if(!list)history.replaceState(null,'',location.pathname+location.search+(kind.value?'#'+kind.value+(ref==='guide'?'-G':''):''));
+    sync();
   });
-  for(const e of [via,count])e.addEventListener('change',estimate);
+  function sync(){
+    const code=hashState();
+    if(!list)history.replaceState(null,'',location.pathname+location.search+(code?'#'+code:''));
+  }
+  for(const e of [via,count])e.addEventListener('change',()=>{
+    if(e===via)preferredVia=via.value;
+    refresh();sync();
+  });
   window.addEventListener('hashchange',init);
   window.addEventListener('pageshow',refresh);
   document.addEventListener('click',e=>{

@@ -14,6 +14,13 @@
       if (flags.getAll('analytics').includes('off') || flags.getAll('preview').includes('1')) url.search='?analytics=off';
       link.href=url.href;
     }
+    const flags=new URLSearchParams(location.search);
+    for(const a of document.querySelectorAll('a[href^="/guide/find/"]')){
+      const u=new URL(a.href);
+      if(flags.getAll('analytics').includes('off')||flags.getAll('preview').includes('1'))u.search='?analytics=off';
+      if(id)u.hash='guide';
+      a.href=u.href;
+    }
     return id?'guide':'web';
   }
   let source = select();
