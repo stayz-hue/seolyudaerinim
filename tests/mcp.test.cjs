@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const source = readFileSync(require.resolve('../netlify/functions/mcp.js'), 'utf8');
+const planSource = readFileSync(require.resolve('../netlify/functions/plan.js'), 'utf8');
 const current = '2026-07-28';
 const client = {
   'io.modelcontextprotocol/protocolVersion': current,
@@ -26,9 +27,26 @@ function setup() {
       return args.hospital === 'H001' ? { ok: true, amount: 45000 } : { ok: false, reason: 'unlisted' };
     },
   };
+  const api = {};
+  runInNewContext(planSource, {
+    exports: api, Buffer, TextDecoder,
+    require: path => {
+      if (path === '../../openapi.json') return require('../openapi.json');
+      assert.equal(path, '../../agent/planner.js');
+      return {plan: args => {
+        calls.push({ ...args });
+        if (args.hospital==='H998') throw Error('internal details');
+        if (args.hospital==='H999') return {ok:false,message:'unlisted'};
+        return {ok:true, selected:args};
+      }};
+    },
+  });
   runInNewContext(source, {
     exports, Buffer, TextDecoder, Date: { now: () => now },
-    require: path => { assert.equal(path, '../../agent/service.cjs'); return service; },
+    require: path => {
+      if (path === './plan.js') return api;
+      assert.equal(path, '../../agent/service.cjs'); return service;
+    },
   });
   const post = async (body, headers = {}, event = {}) => {
     const response = await exports.handler({
@@ -73,7 +91,7 @@ test('modern discovery and deterministic read-only tools work without a handshak
   assert.ok(info._meta['io.modelcontextprotocol/serverInfo'].version);
   const tools = (await modern(request('tools/list'))).rpc.result.tools;
   assert.deepEqual(tools, (await post(request('tools/list'))).rpc.result.tools);
-  assert.deepEqual(tools.map(t => t.name), ['list_hospitals', 'estimate_service']);
+  assert.deepEqual(tools.map(t => t.name), ['list_hospitals', 'estimate_service', 'plan_documents']);
   for (const t of tools) {
     assert.equal(t.inputSchema.additionalProperties, false);
     assert.equal(t.annotations.readOnlyHint, true);
@@ -166,4 +184,29 @@ test('burst guard on the direct function resets without keeping user identifiers
   assert.equal((await post(request('ping'))).statusCode, 429);
   advance();
   assert.equal((await post(request('ping'))).statusCode, 200);
+});
+
+test('plan_documents validates optional codes and submits no request metadata to the planner', async () => {
+  const { modern, post, calls } = setup();
+  const name = 'plan_documents';
+  const args = { hospital:'H044', document:'detail', count:10, delivery:'email' };
+  for (const input of [{}, {hospital:'H044'}, args]) {
+    const req = call(input, name);
+    const result = await modern(req, {}, { ...client, 'test/info':'private' });
+    assert.equal(result.rpc.result.isError, false);
+    assert.deepEqual(result.rpc.result.structuredContent, {ok:true, selected:input});
+    assert.doesNotMatch(result.body, /private/);
+  }
+  assert.deepEqual(calls, [{}, {hospital:'H044'}, args]);
+  for (const bad of [{ count:0 }, { count:'1' }, { count:1.1 }, { count:11 }, { document:'private' },
+    { hospital:'private' }, { name:'private' }, { delivery:'private' }, { hospital:['H001'] }, { ['__proto__']:{} }]) {
+    const response = await post(call(bad, name));
+    assert.equal(response.rpc.result.isError, true);
+    assert.doesNotMatch(response.body, /private/);
+  }
+  assert.equal(calls.length, 3);
+  assert.equal((await post(call({hospital:'H999'},name))).rpc.result.isError, true);
+  const failed = await modern(call({hospital:'H998'}, name));
+  assert.equal(failed.rpc.error.code, -32603);
+  assert.doesNotMatch(failed.body, /internal details/);
 });

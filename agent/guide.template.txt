@@ -26,15 +26,16 @@
 <h1>어느 병원 서류가<br>필요하세요?</h1>
 <img src="/assets/envelope.jpg" alt="" width="114" height="110">
 </div>
-<p>병원을 선택하면 대리 발급 조건과 비용을 볼 수 있어요.</p>
+<p>직접 받을 수 있는 서류와 방문이 필요한 서류를 먼저 구분해 보세요.</p>
+<a class="finder-link" href="/guide/find/">병원 50곳 · 서류 15종 발급 방법 찾기 →</a>
 <div class="rates">
 <div><span>병원 한 곳 대행료</span><strong>25,000원</strong></div>
 <div><span>이메일</span><b>무료</b></div>
 <div><span>빠른 등기</span><b>신청당 20,000원 추가</b></div>
 </div>
 <p class="notice">병원 발급비는 영수증에 따라 따로 정산해요.<br>보험사 제출용 · 성인 본인 동의 기준 · 정신과 기록 제외</p>
-<h2>병원별 안내</h2>
-<p class="hint">수령 방법을 누르면 신청서에 옮길 내용을 확인할 수 있어요.</p>
+<h2>신청 조건을 미리 채울 수 있는 병원</h2>
+<p class="hint">위임장 원본과 자필서명 요건을 병원에 먼저 확인해 주세요. 수령 방법을 누르면 신청서에 옮길 내용을 확인할 수 있어요.</p>
 <div id="hospitals">
 <!--entries-->
 </div>

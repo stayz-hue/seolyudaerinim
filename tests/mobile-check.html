@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>서류대리님 화면 폭 점검</title><style>body{margin:20px auto;max-width:920px;background:#fdfaf5;color:#30291f;font:16px/1.5 system-ui}button{font:inherit;padding:10px}iframe{border:1px solid #aaa;height:730px;max-width:none}#screens{display:flex;flex-wrap:wrap;gap:10px}li{padding:4px}</style>
+<h1>공개 안내 · 화면 폭 점검</h1><p>가상 화면 너비에서 공개 정보와 예상 견적만 확인합니다. 실제 신청·입금·통계 전송은 하지 않습니다.</p>
+<button id="go">화면 점검 시작</button><ol id="results"></ol><div id="screens"></div>
+<script>
+const go=document.querySelector('#go'), results=document.querySelector('#results'),screens=document.querySelector('#screens');
+go.onclick=async()=>{
+ go.disabled=true;results.replaceChildren();screens.replaceChildren();
+ for(const width of [320,375,390,430]){
+  const row=document.createElement('li');results.append(row);
+  const frame=document.createElement('iframe');frame.width=width;frame.title=width+'px 화면';screens.append(frame);
+  let step='';
+  const load=path=>new Promise((ok,fail)=>{
+    const id=setTimeout(()=>fail(Error('시간 초과')),18000);
+    frame.onload=()=>{clearTimeout(id);ok(frame.contentDocument)};frame.src=path;
+  });
+  function check(pass){if(!pass)throw Error(step)}
+  async function fit(d){await d.fonts.ready;check(d.documentElement.scrollWidth<=width+1)}
+  function pick(d,id,v){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new Event('change'))}
+  try{
+   row.textContent=width+'px 점검 중';
+   step='일반 신청 첫 화면';let d=await load('/?analytics=off');await fit(d);
+   step='병원 목록';d=await load('/guide/find/?analytics=off');await fit(d);
+   step='영상 등기 선택';pick(d,'kind','image');pick(d,'count','2');
+   check(d.getElementById('via').disabled&&d.getElementById('quote').innerText.includes('70,000원'));
+   step='상세로 이동';d=await load(d.querySelector('#H001 a.entry').href);await fit(d);
+   check(d.getElementById('kind').value==='image'&&d.getElementById('count').value==='2'&&d.getElementById('quote').innerText.includes('70,000원'));
+   check(d.querySelector('#image .apply').hidden);
+   step='한 병원과 이메일 전환';pick(d,'count','1');pick(d,'kind','record');
+   check(!d.getElementById('via').disabled&&d.getElementById('via').value==='email'&&d.getElementById('quote').innerText.includes('25,000원'));
+   step='링크';const a=d.querySelector('#record a.use:not([hidden])');
+   check(a&&a.hash==='#P001RE-W'&&a.search==='?analytics=off');
+   step='사전 선택 안내';d=await load(a.href);await fit(d);
+   if(!d.getElementById('presetStart'))await new Promise(resolve=>{
+     const o=new MutationObserver(()=>{if(d.getElementById('presetStart')){o.disconnect();resolve()}});
+     o.observe(d.body,{childList:true,subtree:true});setTimeout(()=>{o.disconnect();resolve()},6000);
+   });
+   check(!!d.getElementById('presetStart'));await fit(d);
+   step='직접 발급 안내';d=await load('/guide/find/h012/?analytics=off#image');await fit(d);
+   check(d.querySelector('#image a.direct')&&!d.querySelector('#image a.use'));
+   row.textContent=width+'px 통과 · 첫 화면, 목록, 두 곳 등기, 한 곳 이메일, 선택 링크, 직접 발급';row.style.color='#175730';
+  }catch(e){row.textContent=width+'px 확인 필요 · '+step;row.style.color='#8b290d'}
+ }
+ go.disabled=false;
+};
+</script></html>

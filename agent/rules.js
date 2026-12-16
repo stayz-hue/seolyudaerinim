@@ -27,15 +27,35 @@
   function catalog() {
     return { ok: true, service, hospitals, coverage: '안내에 없는 병원이나 서류는 별도 확인이 필요합니다. 목록은 전체 서비스 지역의 일부입니다.' };
   }
+  // These are link formats, not approval. Only hospital-specific entries in the
+  // application catalog can produce an option. Keep already shared P links intact.
+  const detailCodes = new Set([
+    'first','progress','summary','operation','test','pathology','report',
+    'receipt','detail','diagnosis','discharge','visit','surgery'
+  ]);
+  function presetKey(hospitalId, documentId, delivery) {
+    const number = hospitalId.slice(1);
+    const mode = delivery === 'post' ? 'P' : 'E';
+    if (documentId === 'record') return 'P' + number + 'R' + mode;
+    if (documentId === 'image') return 'P' + number + 'I' + mode;
+    return 'D' + number + '-' + documentId + '-' + mode;
+  }
   const invalid = message => ({ok:false, message, guideUrl:service.guideUrl, inquiryUrl:service.inquiryUrl});
   function quote(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)
         || Object.keys(input).some(k => !['hospital','document','delivery'].includes(k))) {
       return invalid('병원·서류·수령 방법 코드만 사용하세요.');
     }
-    const h = hospitals.find(v => v.id === input.hospital);
-    const d = h?.documents.find(v => v.id === input.document);
-    if (!d) return invalid('해당 병원과 서류 조합은 별도 확인이 필요합니다.');
+    const candidates = hospitals.filter(v => v?.id === input.hospital);
+    const h = candidates.length === 1 ? candidates[0] : null;
+    const docs = Array.isArray(h?.documents) ? h.documents.filter(v => v?.id === input.document) : [];
+    const d = docs.length === 1 ? docs[0] : null;
+    if (!d || typeof h.id !== 'string' || !/^H[0-9]{3}$/.test(h.id)
+        || (d.id !== 'record' && d.id !== 'image' && !detailCodes.has(d.id))
+        || typeof d.label !== 'string' || !d.label || d.label.length > 500 || /[\r\n]/.test(d.label)
+        || d.label.trim() !== d.label) {
+      return invalid('해당 병원과 서류 조합은 별도 확인이 필요합니다.');
+    }
     const allowed = d.id === 'image' ? ['post'] : ['email','post'];
     if (input.delivery !== undefined && !allowed.includes(input.delivery)) {
       return invalid('수령 방법을 확인하세요. 영상 디스크는 빠른 등기로만 안내합니다.');
@@ -44,7 +64,7 @@
       const postage = delivery === 'post' ? service.postPerRequest : 0;
       const initialAmount = service.servicePerHospital + postage;
       const fee = d.id === 'image' && Number.isSafeInteger(d.fee) ? d.fee : null;
-      const key = 'P' + h.id.slice(1) + (d.id === 'image' ? 'I' : 'R') + (postage ? 'P' : 'E');
+      const key = presetKey(h.id, d.id, delivery);
       return {
         delivery, method: postage ? '빠른 등기' : '이메일', postage, initialAmount,
         hospitalFeeForOneDisc: fee, estimatedTotal: fee === null ? null : initialAmount + fee,
@@ -58,11 +78,15 @@
     };
   }
   function resolve(hash) {
-    const match = /^#P([0-9]{3})([RI])([EP])(?:-([WG]))?$/.exec(hash);
+    if (typeof hash !== 'string') return null;
+    const legacy = /^#P([0-9]{3})([RI])([EP])(?:-([WG]))?$/.exec(hash);
+    const match = legacy || /^#D([0-9]{3})-([a-z]{4,9})-([EP])(?:-([WG]))?$/.exec(hash);
     if (!match) return null;
-    const result = quote({hospital:'H'+match[1], document:match[2]==='I'?'image':'record', delivery:match[3]==='P'?'post':'email'});
+    const document = legacy ? (match[2] === 'I' ? 'image' : 'record') : match[2];
+    if (!legacy && !detailCodes.has(document)) return null;
+    const result = quote({hospital:'H'+match[1], document, delivery:match[3]==='P'?'post':'email'});
     if (!result.ok) return null;
-    const hospital = hospitals.find(v => v.id === result.hospital.id);
+    const hospital = hospitals.find(v => v?.id === result.hospital.id);
     return {hospital, document:result.document, option:result.options[0], channel:match[4]==='G'?'guide':match[4]==='W'?'web':'tool'};
   }
   return {catalog, quote, matchHospital, resolve};

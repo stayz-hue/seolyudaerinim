@@ -1,0 +1,1901 @@
+{
+  "H001": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+    "note": "환자 본인은 의무기록을 온라인으로 신청할 수 있지만 영상은 방문 발급만 가능해요. 대리인은 환자가 자필 서명한 동의서와 위임장을 준비해요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://www.snubh.org/appForm/list.do",
+        "note": "외래·입원 영수증은 PC에서 본인 인증 후 무료로 출력할 수 있어요. 네트워크 공유 프린터는 지원하지 않아요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.snubh.org/appForm/list.do",
+        "note": "외래·입원 세부내역서는 PC에서 본인 인증 후 무료로 출력해요. 네트워크 공유 프린터는 지원하지 않아요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.snubh.org/appForm/list.do",
+        "note": "외래진료사실확인서는 PC에서 본인 인증 후 무료로 출력해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.snubh.org/appForm/list.do",
+        "note": "입퇴원사실확인서는 PC에서 본인 인증 후 무료로 출력해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.snubh.org/appForm/list.do",
+        "note": "국문 진단서는 최근 3년 이내에 출력한 이력이 있어야 재발행할 수 있어요. 1매당 1,000원이에요."
+      },
+      {
+        "id": "record",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "본인은 온라인으로 신청해 출력하거나 PDF로 받을 수 있어요. PDF로 내려받으면 2,200원이 추가돼요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "혈액·소변검사 등의 결과지를 온라인으로 출력할 수 있어요. PDF 다운로드에는 2,200원이 추가돼요."
+      },
+      {
+        "id": "pathology",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "조직검사 결과지 사본은 온라인으로 출력할 수 있어요. PDF 다운로드에는 2,200원이 추가돼요."
+      },
+      {
+        "id": "report",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "CT 판독 결과지는 온라인으로 출력할 수 있어요. PDF 다운로드에는 2,200원이 추가되고 영상 CD는 방문 신청해야 해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.snubh.org/personal/certi/emrCtfIssue.do",
+        "note": "병원 온라인 발급은 환자 본인·친족만 가능해요. 지정 대리인은 위임 서류를 갖춰 제증명 창구를 방문해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.snubh.org/personal/certi/imgCtfIssue.do",
+        "note": "영상은 온라인 신청을 받지 않아요. 지정 대리인이 구비서류를 가지고 제증명 통합창구에서 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H002": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.nhimc.or.kr/conts/101004002000000.do",
+    "note": "모바일로 의무기록을 신청할 수 있는 사람은 환자 본인이에요. 지정 대리인은 PC로 신청해도 환자의 자필서명이 있는 위임 서류를 갖춰 방문 수령해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.nhimc.or.kr/conts/101004002000000.do",
+        "note": "본인은 PC나 모바일로 신청해요. 발급에 최대 3근무일이 걸리고 출력은 PC에서 해요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://www.nhimc.or.kr/conts/101004001000000.do",
+        "note": "증명서 온라인 발급 메뉴에서 영수증을 확인해요. 원무부에서 재발행하면 무료예요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.nhimc.or.kr/conts/101004002000000.do",
+        "note": "지정 대리인은 PC로 미리 신청한 경우에도 병원을 방문해 수령해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.nhimc.or.kr/conts/101004003000000.do",
+        "note": "지정 대리인은 평일에 1층 서류·영상 발급창구를 방문해요. 뇌파검사 영상은 검사실에서 수령해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H003": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900016",
+    "note": "지정 대리인은 환자와 신청인의 신분증 사본, 동의서와 위임장을 준비해요. 입원 중이라면 주치의 면담이 먼저예요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "본인은 온라인에서 초진·재진 기록과 검사결과지를 신청할 수 있어요. 영상 DVD는 방문이 필요해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "병원 홈페이지의 환자용 제증명 메뉴에서 진료비 세부내역서를 신청해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "통원확인서는 환자용 제증명 메뉴에서 온라인으로 신청해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "입퇴원확인서와 입원확인서를 온라인으로 신청할 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "병원 온라인 제증명 메뉴에서 기존 진단서를 재발급해요."
+      },
+      {
+        "id": "first",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "본인은 온라인에서 초진·재진 기록과 검사결과지를 신청할 수 있어요. 영상 DVD는 방문이 필요해요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900014",
+        "note": "본인은 온라인에서 초진·재진 기록과 검사결과지를 신청할 수 있어요. 영상 DVD는 방문이 필요해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900016",
+        "note": "외래 기록은 지정 대리인이 서류영상발급센터에 구비서류를 제출해 신청해요. 입원 중에는 주치의 면담이 먼저예요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://www.paik.ac.kr/ilsan/user/contents/view.do?menuNo=900017",
+        "note": "외래 영상은 지정 대리인이 서류영상발급센터에서 DVD로 받아요. 입원 중에는 주치의 면담이 필요해요.",
+        "fee": 20000
+      }
+    ]
+  },
+  "H004": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://mokdong.eumc.ac.kr/guide/medicalRecord.do",
+    "note": "동의서에 발급 날짜 범위와 기록 종류를 구체적으로 적어 주세요. 환자가 동의서와 위임장에 직접 서명해야 하고 도장이나 지장은 인정하지 않아요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://mokdong.eumc.ac.kr/guide/proofInfo.do",
+        "note": "외래·입원 영수증은 본인만 온라인으로 발급해요. 병원 발급비는 없지만 온라인 대행 수수료 1,100원이 붙어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://mokdong.eumc.ac.kr/guide/proofInfo.do",
+        "note": "2018년 2월 1일 이후 진료분만 온라인으로 받을 수 있어요. 병원 발급비는 없지만 온라인 대행 수수료 1,100원이 붙어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://mokdong.eumc.ac.kr/guide/proofInfo.do",
+        "note": "외래 통원진료확인서는 본인만 온라인으로 신청해요. 발급비 3,000원과 대행 수수료 1,100원이 들어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://mokdong.eumc.ac.kr/guide/proofInfo.do",
+        "note": "입퇴원확인서는 본인만 온라인으로 신청해요. 발급비 3,000원과 대행 수수료 1,100원이 들어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://mokdong.eumc.ac.kr/guide/proofInfo.do",
+        "note": "본인이 진단서를 온라인으로 재발급할 때는 발급비 1,000원과 대행 수수료 1,100원이 들어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://mokdong.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "지정 대리인이 2층 창구에서 신청해요. 동의서에 기간과 기록 종류를 구체적으로 적고 환자가 직접 서명해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://mokdong.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "지정 대리인이 서류를 갖춰 2층 의무기록 발급창구에 방문해요. 영상 종류와 촬영 날짜를 확인해 주세요.",
+        "fee": 10000,
+        "feeSource": "https://mokdong.eumc.ac.kr/m/guide/proofInfo.do"
+      }
+    ]
+  },
+  "H005": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://guro.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+    "note": "환자 본인과 친족은 진료기록을 온라인으로 받을 수 있지만 대리인은 B관 1층에서 수령해요. 환자가 자필 서명한 동의서와 위임장이 필요해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://guro.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+        "note": "본인은 병원 홈페이지나 앱에서 신청하고 PDF로 내려받을 수 있어요. 영상 DVD는 방문해야 해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://guro.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+        "note": "대리인은 온라인으로 신청하더라도 B관 1층에서 구비서류를 확인받고 방문 수령해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://guro.kumc.or.kr/kr/reservation-issue/service/video-copy.do",
+        "note": "대리인은 환자가 직접 서명한 동의서와 위임장 등 구비서류를 가지고 방문해요. 병원은 영상 DVD 기준으로 안내해요.",
+        "fee": 20000
+      }
+    ]
+  },
+  "H007": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.schmc.ac.kr/seoul/contents.do?key=353",
+    "note": "대리인이 사본만 신청할 때는 환자가 자필 서명한 동의서와 위임장 등을 본관 1층 창구에 제출해요. 영상 CD는 진료과 접수와 수납 후 영상의학과에서 받아요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "의무기록 사본 온라인 발급 메뉴에서 초진기록지와 검사결과지, 수술기록지 등을 확인해요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "병원 안내의 증명서 온라인 발급 메뉴에서 진료비 영수증을 확인해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "병원 안내의 증명서 온라인 발급 메뉴에서 진료비 세부내역서를 확인해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "통원사실증명서는 증명서 온라인 발급 메뉴에서 발급 대상인지 확인해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "입퇴원확인서는 증명서 온라인 발급 메뉴에서 발급 대상인지 확인해요."
+      },
+      {
+        "id": "first",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 초진기록지를 신청해요."
+      },
+      {
+        "id": "operation",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 수술기록지를 신청해요. 수술확인서와는 다른 서류예요."
+      },
+      {
+        "id": "test",
+        "source": "https://schmc.ac.kr/seoul/contents.do?key=15069",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 검사결과지를 신청해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.schmc.ac.kr/seoul/contents.do?key=353",
+        "note": "사본만 필요하면 대리인이 본관 1층 창구에서 신청해요. 의학적 판단이 필요한 기록은 진료과 상담이 필요할 수 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.schmc.ac.kr/seoul/contents.do?key=353",
+        "note": "대리인이 위임 서류를 지참해 해당 진료과에 접수하고 수납한 뒤 본관 1층 영상의학과에서 받아요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H008": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://main.kbsmc.co.kr/main/contents.do?idx=6026",
+    "note": "동의서에 발급 기간과 기록 종류를 구체적으로 적고 환자가 동의서와 위임장에 직접 서명해야 해요. 유전자검사 결과지는 일반 대리 발급이 제한돼요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6022",
+        "note": "외래·입원 영수증은 로그인 후 본인 발급 목록에서 확인하고 프린터가 연결된 PC에서 출력해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6022",
+        "note": "외래·입원 진료비 세부산정내역은 로그인 후 본인 발급 목록에서 확인해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6022",
+        "note": "응급의료센터의 상병명 없는 통원확인서가 온라인 발급 목록에 있어요. 로그인 후 본인 내역을 확인해 주세요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6022",
+        "note": "상병명 없는 입퇴원확인서와 입퇴원확인서 재발행은 로그인 후 본인 발급 목록에서 확인해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6022",
+        "note": "국문·영문 진단서는 재발행만 가능해요. 로그인 후 발급할 수 있는 목록을 확인해요."
+      },
+      {
+        "id": "record",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6024",
+        "note": "본인은 최근 10년 이내 외래기록이나 수술기록 등을 온라인으로 신청해요. 현재 입원 중이거나 치과·종합건진센터 기록인 경우 등은 제외돼요."
+      },
+      {
+        "id": "first",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6024",
+        "note": "최근 10년 이내 초진기록은 본인인증 후 온라인으로 받을 수 있어요. 현재 입원 중이면 병동에 신청하고 치과·종합건진센터 기록은 제외돼요."
+      },
+      {
+        "id": "operation",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6024",
+        "note": "최근 10년 이내 수술기록은 온라인으로 신청할 수 있어요. 입원 중에는 병동에 신청하고 치과 기록은 제외돼요."
+      },
+      {
+        "id": "test",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6024",
+        "note": "최근 10년 이내 검사결과지를 온라인으로 신청해요. 입원 중인 환자와 치과·종합건진센터 기록은 제외되고 예방건진센터 검사는 시행일과 종류에 따라 달라요."
+      },
+      {
+        "id": "pathology",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6024",
+        "note": "예방건진센터에서 2026년 1월 1일 전에 시행한 조직검사 결과지는 최근 10년 이내 기록만 온라인으로 신청해요. 입원 중이면 병동에 신청해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=6026",
+        "note": "지정 대리인은 환자가 직접 서명한 동의서와 위임장 등을 준비해요. 유전자검사 결과지는 별도 제한이 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://main.kbsmc.co.kr/main/contents.do?idx=5902",
+        "note": "추가 진료나 상담이 필요 없는 외래 영상은 지정 대리인이 구비서류를 갖춰 A관 1층 영상의학과에 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H009": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcep.or.kr/hospitalguide.issued_recod.sp",
+    "note": "외래 진료기록은 지하 2층 의무기록·영상복사 창구에서 신청해요. 대리인은 발급 범위가 구체적인 동의서와 위임장에 환자의 자필서명을 받아야 해요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 영수증은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 세부산정내역은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명이 없는 외래진료확인서는 3년 이내에 재발급할 수 있어요. 비용은 1,000원이에요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명이 없는 입퇴원확인서는 3년 이내에 신청할 수 있어요. 신규 3,000원, 재발급 1,000원이에요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명이 들어간 기존 진단서는 3년 이내에 재발급할 수 있어요. 비용은 1,000원이에요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://certi.cmcep.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명이 포함된 수술확인서는 발급 후 3년 이내에 병원 인터넷 발급센터에서 사본을 재발급받을 수 있어요. 발급료는 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcep.or.kr/hospitalguide.issued_recod.sp",
+        "note": "환자가 동의서에 날짜와 발급 범위를 적고 직접 서명해야 해요. 대리인은 지하 2층 창구에서 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://www.cmcep.or.kr/hospitalguide.issued_clip.sp",
+        "note": "대리인이 구비서류를 지참해 지하 2층 영상복사 창구에서 신청해요. 병원은 영상 DVD 기준으로 안내해요.",
+        "fee": 20000
+      }
+    ]
+  },
+  "H010": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://bundang.chamc.co.kr/appointment/certificate/record.cha",
+    "note": "대리인은 본원 2층 통합 제증명 창구에 환자가 서명한 동의서와 위임장 등 구비서류를 제출해요. 입원 중이라면 퇴원 2~3일 전에 주치의나 간호사실에 요청해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://bundang.chamc.co.kr/appointment/certificate/record.cha",
+        "note": "본인 인증 후 구비서류를 올리고 사본을 신청해요. 발급 완료 문자가 오면 수수료를 결제하고 출력해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://bundang.chamc.co.kr/appointment/certificate/record.cha",
+        "note": "외래 기록은 지정 대리인이 본원 2층 통합 제증명 창구에서 신청해요. 입원 중에는 퇴원 2~3일 전에 병동에 요청해야 해요."
+      }
+    ]
+  },
+  "H011": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.snuh.org/content/M002005006.do",
+    "note": "진료 예약 없이 대한외래 지하 1층에서 기록과 영상을 신청할 수 있어요. 대리인은 환자가 자필 서명한 동의서와 위임장 등 구비서류를 준비해요.",
+    "self": [
+      {
+        "id": "discharge",
+        "source": "https://www.snuh.org/content/M001005002.do",
+        "note": "진단명이 없는 입퇴원확인서는 병원 홈페이지에서 무료로 발급할 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.snuh.org/content/M002005006.do",
+        "note": "진료 예약 없이 지정 대리인이 위임 서류를 갖춰 대한외래 지하 1층 창구에서 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.snuh.org/content/M002005006.do",
+        "note": "지정 대리인이 구비서류를 제출해요. 영상 용량에 따라 DVD가 필요하면 장당 2만 원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H012": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.amc.seoul.kr/asan/issuepayguide.dutyrecordcopy.dutyRecordCopy03.sp",
+    "note": "대리인은 환자가 자필 서명한 동의서와 위임장 등을 지참해 방문해요. 영상 CD 발급비는 1만 원부터 시작하며 용량에 따라 달라져요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/dutyrecordcopy/dutyRecordCopy.do",
+        "note": "환자 본인은 외래·입원기록, 검사결과지 등을 온라인으로 신청할 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/certificate/certificate.do",
+        "note": "최근 5년 이내 외래 통원 진료비 세부내역서를 무료로 출력할 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/certificate/certificate.do",
+        "note": "통원 일자만 나오는 확인서는 최근 5년 이내에 무료로 발급해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/certificate/certificate.do",
+        "note": "입원 기간만 나오는 입원확인서는 최근 5년 이내에 무료로 발급해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/certificate/certificate.do",
+        "note": "일반진단서는 최초 발급 후 3년 이내에 홈페이지에서 유료로 재발급할 수 있어요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/dutyrecordcopy/dutyRecordCopy.do",
+        "note": "혈액·소변검사 등의 결과지 사본을 병원 온라인 발급 메뉴에서 신청할 수 있어요."
+      },
+      {
+        "id": "pathology",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/dutyrecordcopy/dutyRecordCopy.do",
+        "note": "조직검사 결과지 사본은 병원 온라인 발급 메뉴에서 신청할 수 있어요."
+      },
+      {
+        "id": "report",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/dutyrecordcopy/dutyRecordCopy.do",
+        "note": "CT 판독 결과지를 온라인으로 발급받을 수 있어요. 영상 CD는 별도로 신청해요."
+      },
+      {
+        "id": "image",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/dutyrecordcopy/dutyRecordCopy.do",
+        "note": "환자 본인이 본인인증 후 CT·MRI·PET 등의 영상 CD를 우편으로 신청할 수 있어요. 심장초음파와 치과 CT는 제외돼요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide/certificate/certificate.do",
+        "note": "병원에서 먼저 발급받은 국문·영문 수술확인서를 홈페이지에서 재발급받을 수 있어요. 최초 발급 후 3년 이내에 가능하며 수수료는 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide.dutyrecordcopy.dutyRecordCopy03.sp",
+        "note": "지정 대리인은 환자와 신청인의 신분증 사본, 환자가 자필 서명한 동의서와 위임장을 준비해 방문해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.amc.seoul.kr/asan/issuepayguide.dutyrecordcopy.dutyRecordCopy03.sp",
+        "note": "영상 우편 발급은 환자 본인만 신청해요. 대리인은 방문이 필요하고 CD 비용은 1만 원부터 용량에 따라 달라져요."
+      }
+    ]
+  },
+  "H013": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.samsunghospital.com/home/reservation/certificate.do",
+    "note": "대리인은 PC로 진료기록을 미리 신청해도 환자가 자필 서명한 위임 서류를 준비해 직접 방문해야 해요. 영상은 병원 홈페이지에서 신청할 수 없어요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.samsunghospital.com/home/reservation/certificate.do",
+        "note": "본인 인증 후 PC나 모바일에서 신청하고 결제 후 PDF를 내려받을 수 있어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "진료비 계산서·영수증은 홈페이지에서 출력하거나 모바일로 내려받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "진료비 세부산정내역서는 홈페이지와 모바일에서 내려받을 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "통원 기간만 적힌 통원진료확인서를 온라인으로 발급해요. 상병코드가 있는 증명서는 재발급만 가능해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "입원 기간만 있는 입퇴원확인서를 온라인으로 발급해요. 병명이 있는 입원사실증명서는 재발급만 가능해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "국문·영문 일반진단서는 진료 후 최초 발급받은 건만 온라인 재발급 대상이에요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.samsunghospital.com/home/reservation/certificate.do",
+        "note": "본인인증 후 온라인으로 검사결과지 사본을 신청하고 결제하면 PDF로 받을 수 있어요. 검사결과가 아직 나오지 않았다면 발급이 끝난 뒤 문자를 보내요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://www.samsunghospital.com/home/healthChart/issueService/InfoIssueCertiList.do",
+        "note": "기존에 발급받은 수술확인서는 3년 이내에 건당 800원으로 재발급받을 수 있어요. 홈페이지에서는 출력·다운로드, 모바일에서는 다운로드가 가능해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.samsunghospital.com/home/reservation/certificate.do",
+        "note": "지정 대리인은 구비서류를 갖춰 의무기록 복사창구를 방문해요. PC로 미리 신청해도 방문 수령해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.samsunghospital.com/home/reservation/certificate.do",
+        "note": "영상 CD는 온라인 신청 대상에서 제외돼요. 지정 대리인은 의무기록 사본과 같은 서류를 준비해 방문해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H014": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://sev.severance.healthcare/sev/patient-carer/dvd/documents.do",
+    "note": "신촌 세브란스병원은 작성한 지 1주일 이내인 환자 자필 동의서와 위임장 원본을 요구해요. 원본을 전달할 수 있는지 먼저 확인해 주세요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://sev.severance.healthcare/sev/patient-carer/record/online-isuuance.do",
+        "note": "온라인 발급 서비스에서 의무기록 사본을 신청할 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://sev.severance.healthcare/sev/patient-carer/record/online-isuuance.do",
+        "note": "진단서와 소견서는 이미 발급받은 서류를 다시 받을 때 이용해요."
+      },
+      {
+        "id": "image",
+        "source": "https://sev.severance.healthcare/sev/patient-carer/dvd/guide.do",
+        "note": "환자 본인만 온라인으로 영상 CD·DVD 우편 발송을 신청할 수 있어요. 최근 5년 이내 자료만 가능하고 치과·심장혈관병원 검사는 제외돼요."
+      }
+    ],
+    "proxy": []
+  },
+  "H015": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcseoul.or.kr/hospitalguide.issued_recod.sp",
+    "note": "외래 기록은 1층 의무기록 영상복사 창구에서 신청해요. 환자가 동의서와 위임장에 자필로 서명해야 하며 도장이나 지장은 인정하지 않아요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 계산서와 영수증은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 세부내역은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래진료확인서는 최근 3년분을 무료로 발급해요. 진단명이 필요한 서류는 별도예요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "입퇴원확인서는 최근 3년분을 무료로 발급해요. 진단명 포함 증명서 재발급은 유료예요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "기존 진단서는 3년 이내에 인터넷으로 재발급할 수 있어요. 발급 비용은 1,000원이에요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://certi.cmcseoul.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명이 포함된 수술확인서는 발급 후 3년 이내에 병원 인터넷 발급센터에서 사본을 재발급받을 수 있어요. 발급료는 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcseoul.or.kr/hospitalguide.issued_recod.sp",
+        "note": "외래 기록은 지정 대리인이 환자의 자필 동의서와 위임장 등 구비서류를 갖춰 1층 사본 발급창구에서 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.cmcseoul.or.kr/hospitalguide.issued_clip.sp",
+        "note": "지정 대리인은 위임 서류를 가지고 1층 의무기록 영상복사 창구에서 신청해요. DVD는 장당 2만 원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H016": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://gs.severance.healthcare/gs/patient-carer/record/medical-record.do",
+    "note": "강남세브란스병원은 환자가 최근 1주일 안에 자필로 작성한 동의서와 위임장 원본을 요구해요. 원본을 어떻게 제출할지 먼저 확인해 주세요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://gs.severance.healthcare/gs/patient-carer/record/online-isuuance.do",
+        "note": "초진·재진 기록 등을 온라인으로 신청해요. 검사결과지는 검사 후 최소 1주일이 지나야 해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://gs.severance.healthcare/gs/patient-carer/record/online-isuuance.do",
+        "note": "진단서와 소견서는 이미 발급받은 서류를 다시 받을 때 이용해요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://gs.severance.healthcare/gs/faq/faq.do?articleNo=119276&mode=view&title=%EC%98%A8%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C+%EB%B0%9C%EA%B8%89%EB%8F%84+%EA%B0%80%EB%8A%A5%ED%95%9C%EA%B0%80%EC%9A%94%3F",
+        "note": "진단명이 없는 영수증은 온라인 제증명 사이트에서 무료로 받아요."
+      },
+      {
+        "id": "detail",
+        "source": "https://gs.severance.healthcare/gs/faq/faq.do?articleNo=119276&mode=view&title=%EC%98%A8%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C+%EB%B0%9C%EA%B8%89%EB%8F%84+%EA%B0%80%EB%8A%A5%ED%95%9C%EA%B0%80%EC%9A%94%3F",
+        "note": "진단명이 없는 진료비 세부내역서는 온라인에서 무료로 발급해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://gs.severance.healthcare/gs/faq/faq.do?articleNo=119276&mode=view&title=%EC%98%A8%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C+%EB%B0%9C%EA%B8%89%EB%8F%84+%EA%B0%80%EB%8A%A5%ED%95%9C%EA%B0%80%EC%9A%94%3F",
+        "note": "진단명이 없는 통원확인서는 온라인에서 무료로 발급해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://gs.severance.healthcare/gs/faq/faq.do?articleNo=119276&mode=view&title=%EC%98%A8%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C+%EB%B0%9C%EA%B8%89%EB%8F%84+%EA%B0%80%EB%8A%A5%ED%95%9C%EA%B0%80%EC%9A%94%3F",
+        "note": "진단명이 없는 입퇴원확인서는 온라인에서 무료로 발급해요."
+      },
+      {
+        "id": "first",
+        "source": "https://gs.severance.healthcare/gs/patient-carer/record/online-isuuance.do",
+        "note": "온라인 발급 서비스에서 초진기록지와 재진기록지를 신청할 수 있어요."
+      },
+      {
+        "id": "test",
+        "source": "https://gs.severance.healthcare/gs/patient-carer/record/online-isuuance.do",
+        "note": "CT·MRI·초음파·혈액검사 결과지는 검사 후 최소 1주일이 지나야 온라인 신청이 가능해요. 영상 CD나 DVD는 병원에 방문해서 신청해요."
+      }
+    ],
+    "proxy": []
+  },
+  "H017": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://gangnam.chamc.co.kr/appointment/issue/certificate.cha",
+    "note": "제증명 안내에는 환자가 자필 서명한 동의서와 위임장 원본이 필요하다고 나와요. 진료기록이나 영상을 신청할 때도 원본이 필요한지 먼저 확인해 주세요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://gangnam.chamc.co.kr/appointment/issue/record.cha",
+        "note": "병원 안내 하단에서 온라인 사본을 신청할 수 있어요. 병원은 온라인 수수료 1,100원을 별도로 안내해요."
+      }
+    ],
+    "proxy": []
+  },
+  "H018": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcsungmo.or.kr/hospitalguide.issued_recod.sp",
+    "note": "성인 환자의 대리인은 두 사람의 신분증과 환자가 자필 서명한 동의서·위임장을 준비해요. 외래 진료기록 사본은 본관 2층 31~33번 창구에서 받아요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://certi.cmcsungmo.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 계산서와 영수증은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://certi.cmcsungmo.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 세부내역은 최근 5년분을 무료로 발급해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://certi.cmcsungmo.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래진료확인서는 최근 3년분을 무료로 발급해요. 진단명이 필요한 서류는 별도예요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://certi.cmcsungmo.or.kr/servlet/PKI?COMMAND=START",
+        "note": "입퇴원확인서는 최근 3년분을 무료로 발급해요. 진단명 포함 증명서 재발급은 유료예요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://certi.cmcsungmo.or.kr/servlet/PKI?COMMAND=START",
+        "note": "기존 진단서는 3년 이내에 인터넷으로 재발급할 수 있어요. 발급 비용은 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcsungmo.or.kr/hospitalguide.issued_recod.sp",
+        "note": "지정 대리인은 환자와 대리인의 신분증, 환자가 자필 서명한 동의서와 위임장을 준비해 본관 2층 창구를 방문해요."
+      },
+      {
+        "id": "image",
+        "label": "영상자료 사본",
+        "source": "https://www.cmcsungmo.or.kr/hospitalguide.issued_clip.sp",
+        "note": "지정 대리인이 구비서류를 제출해 본관 2층 제증명창구에서 신청해요. 저장 매체와 복사 비용은 병원에 확인해 주세요."
+      }
+    ]
+  },
+  "H019": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
+    "note": "대리인은 온라인으로 미리 신청해도 구비서류를 갖춰 방문 수령해요. 환자 본인이 온라인으로 PDF를 받을 때는 발급비에 1,500원이 추가돼요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "본인은 최근 10년 이내 진료기록과 검사결과를 온라인으로 신청해 PDF로 받을 수 있어요. 입원 중인 환자는 병동에 신청해요."
+      },
+      {
+        "id": "test",
+        "source": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "본인은 최근 10년 이내 진료기록과 검사결과를 온라인으로 신청해 PDF로 받을 수 있어요. 입원 중인 환자는 병동에 신청해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://ch.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "지정 대리인은 온라인으로 미리 신청해도 종이 사본을 방문 수령해요. 입원 중인 환자는 해당 병동에 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://ch.cauhs.or.kr/home/conts/102007003000000.do",
+        "note": "지정 대리인은 환자 동의서와 위임장 등 구비서류를 갖춰 16번 영상 발급창구에 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H020": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://healthcare.hyumc.com/conts/102008002000000.do",
+    "note": "환자가 동의서와 위임장을 직접 작성하고 자필 서명해야 해요. 유전자검사 결과는 환자 본인이나 법정대리인만 방문 신청할 수 있어요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://seoul.hyumc.com/international/conts/101007000000000.do",
+        "note": "환자 본인과 친족은 홈페이지나 모바일 앱에서 신청하고 내려받을 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://healthcare.hyumc.com/conts/102008002000000.do",
+        "note": "위임 서류를 갖춰 본관 3층에서 신청해요. 유전자 검사 결과는 환자 본인 또는 법정대리인만 방문 신청할 수 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://healthcare.hyumc.com/conts/102008002000000.do",
+        "note": "본관 3층 사본·CD 발급 전담창구에서 신청해요. DVD는 장당 20,000원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H021": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.kuh.ac.kr/guide/request5.do",
+    "note": "건국대학교병원은 동의서와 위임장 원본을 요구해요. 환자가 서명란에 본인 이름을 누구나 알아볼 수 있는 정자로 직접 적어야 해요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.kuh.ac.kr/guide/request5.do",
+        "note": "환자가 자필로 서명한 동의서와 위임장 원본을 준비해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.kuh.ac.kr/guide/request5.do",
+        "note": "영상만 필요하면 지하 1층 영상의학과에서 신청해요. 심장초음파 등 일부 검사는 진료과에 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H022": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://khmc.or.kr/en/service/certificates.do",
+    "note": "회기 경희대학교병원 영문 안내에 따르면 대리인은 사본 발급 신청서와 양쪽 신분증을 준비해요. 동의서와 위임장에는 환자가 직접 서명해야 해요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://khmc.or.kr/en/service/certificates.do",
+        "note": "경희의료원 영문 안내에 따르면 환자와 대리인의 신분증, 환자가 자필 서명한 동의서와 위임장, 신청서가 필요해요."
+      }
+    ]
+  },
+  "H023": {
+    "checked": "2026-12-17",
+    "verified": false,
+    "original": true,
+    "url": "https://www.khnmc.or.kr/",
+    "note": "강동경희대학교병원은 회기 경희대학교병원과 지점이 달라요. 강동 병원의 의무기록사본발급 메뉴에서 대리인에게 필요한 서류와 서명 방식을 확인해 주세요.",
+    "self": [],
+    "proxy": []
+  },
+  "H024": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://anam.kumc.or.kr/kr/reservation-issue/service/issued.do",
+    "note": "대리인이 진료기록을 온라인으로 신청하면 B관 2층 21번 창구에서 받아요. 영상 DVD는 위임 서류를 갖춰 B관 2층 21~24번 창구로 직접 방문해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://anam.kumc.or.kr/kr/reservation-issue/service/issued.do",
+        "note": "본인은 신청일 기준 10년 이내의 진료기록을 온라인 신청 후 PDF로 받을 수 있어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://anam.kumc.or.kr/html/hospital-life.html",
+        "note": "외래·입퇴원 영수증을 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://anam.kumc.or.kr/html/hospital-life.html",
+        "note": "외래·입퇴원 진료비 세부내역서를 온라인으로 발급받을 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://anam.kumc.or.kr/kr/reservation-issue/service/issued.do",
+        "note": "지정 대리인은 온라인으로 신청해도 B관 2층 21번 창구에서 수령해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://anam.kumc.or.kr/kr/reservation-issue/service/issued.do",
+        "note": "영상 DVD는 온라인으로 신청할 수 없어요. B관 2층 21~24번 창구에서 방문 신청해요.",
+        "fee": 20000
+      }
+    ]
+  },
+  "H025": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://ansan.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+    "note": "지정 대리인은 온라인 신청 후 환자가 자필 서명한 동의서와 위임장 등을 갖춰 A동 2층에서 수령해요. 현재 입원 중이면 온라인으로 신청할 수 없어요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://ansan.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+        "note": "본인은 10년 이내 기록을 PC와 모바일 앱에서 내려받을 수 있어요. 현재 입원 중이면 신청할 수 없어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://ansan.kumc.or.kr/kr/reservation-issue/service/online-documents.do",
+        "note": "외래·입퇴원 영수증을 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://ansan.kumc.or.kr/kr/reservation-issue/service/online-documents.do",
+        "note": "외래·입퇴원 진료비 세부내역서를 온라인으로 발급받을 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://ansan.kumc.or.kr/kr/reservation-issue/service/med-chart.do",
+        "note": "지정 대리인은 온라인으로 신청해도 A동 2층 21~24번 창구에서 수령해요."
+      }
+    ]
+  },
+  "H026": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.kdh.or.kr/sub104.php",
+    "note": "지정 대리인은 환자가 자필 서명한 동의서와 위임장을 준비해 본관 1층에서 수령해요. 온라인 의무기록 발급에는 발급비 외에 별도 수수료가 있어요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "홈페이지나 앱으로 신청하고 PC에서 출력해요. 현재 입원 중이면 온라인 신청할 수 없어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "환자용 온라인 증명서 발급 메뉴에서 진료비 영수증을 신청할 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "환자용 온라인 증명서 발급 메뉴에서 진료비 세부내역서를 신청할 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "환자용 온라인 증명서 목록에서 외래진료사실증명서를 선택해요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "환자용 온라인 증명서 목록에서 입퇴원확인서를 선택해요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "기존 진단서의 사본을 온라인 증명서 메뉴에서 신청할 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "지정 대리인은 온라인 신청 후 본관 1층 서류발급 창구에서 수령해요. 정신건강의학과 기록은 온라인으로 본인만 신청할 수 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.kdh.or.kr/sub104.php",
+        "note": "진료기록 사본과 같은 구비서류를 갖춰 본관 1층 6~9번 창구에 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H027": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016004",
+    "note": "진료정보 비밀보호를 신청했다면 대리인의 기록과 영상 열람·발급에 제한이 있어요. 종합건강진단센터와 국가검진센터 서류는 해당 센터를 직접 방문해야 해요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016002",
+        "note": "온라인 본인인증 후 진료비 영수증 재발행이 가능해요. 발급 대행 수수료는 1,100원이에요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016002",
+        "note": "온라인 본인인증 후 진료비 세부내역서 발급이 가능해요. 발급 대행 수수료는 1,100원이에요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016002",
+        "note": "온라인 본인인증 후 외래진료확인서 발급이 가능해요. 발급 대행 수수료는 1,100원이에요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016002",
+        "note": "온라인 본인인증 후 입퇴원진료확인서 발급이 가능해요. 발급 대행 수수료는 1,100원이에요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016002",
+        "note": "온라인 본인인증 후 기존 진단서 사본 발급이 가능해요. 발급 대행 수수료는 1,100원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016004",
+        "note": "1동 1층 30번 창구에서 신청해요. 신생아 진료기록은 먼저 담당 의사와 상담해야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.brmh.org/cms_manage/view.do?site=001&user_code=009016003",
+        "note": "1동 1층 40번 창구에서 신청해요. 진료정보 비밀보호를 신청한 환자의 영상은 대리 발급이 제한돼요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H028": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://hosp.ajoumc.or.kr/conts/102007002000000.do",
+    "note": "환자가 동의서와 위임장에 이름을 직접 쓰고 다른 사람이 읽을 수 있게 자필로 서명해야 해요. 본인이 온라인으로 진료기록 PDF를 받으면 2,000원이 추가돼요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007002000000.do",
+        "note": "본인은 온라인으로 신청해 PDF를 받을 수 있어요. 입원 중이거나 일부 특수검사 결과인 경우는 제외돼요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007001000000.do",
+        "note": "외래·응급·입원 진료비 계산서를 온라인으로 재발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007001000000.do",
+        "note": "외래·응급·입원 진료비 세부산정내역서를 온라인으로 출력할 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007001000000.do",
+        "note": "상병코드 없이 통원 기간을 표시한 진료확인서를 출력할 수 있어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007001000000.do",
+        "note": "상병코드 없이 입원 기간을 표시한 입퇴원증명서를 출력할 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007001000000.do",
+        "note": "이미 발급한 일반진단서만 온라인으로 재발급받을 수 있어요."
+      },
+      {
+        "id": "image",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007002000000.do",
+        "note": "본인이 온라인으로 신청하면 국내 등기우편으로 받을 수 있어요. 영상 CD는 장당 10,000원에 배송료 5,000원이 추가되고 결제 후 평일 기준 최대 일주일 걸려요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007002000000.do",
+        "note": "지정 대리인은 본관 1층 사본발급센터에 방문해요. 동의서와 위임장에는 환자가 이름을 알아볼 수 있게 직접 써야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://hosp.ajoumc.or.kr/conts/102007002000000.do",
+        "note": "지정 대리인은 구비서류를 갖춰 창구에서 신청해요. 온라인으로 신청한 영상은 다른 사람이 대신 수령할 수 없어요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H029": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcvincent.or.kr/hospitalguide.issued_recod.sp",
+    "note": "동의서와 위임장은 필요한 기록이 생긴 날 이후에 작성하고 환자가 자필로 서명해야 해요. 정신건강의학과 기록은 외래 접수 후 진료를 거쳐 신청해요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://www.cmcvincent.or.kr/hospitalguide.issued_doc.sp",
+        "note": "진료비 영수증은 인터넷 증명서 발급센터에서 재발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.cmcvincent.or.kr/hospitalguide.issued_doc.sp",
+        "note": "진료비 세부내역서는 인터넷 증명서 발급센터에서 재발급받을 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcvincent.or.kr/hospitalguide.issued_recod.sp",
+        "note": "진료 없이 사본만 신청할 때 지정 대리인은 본관 1층 6~7번 창구에 구비서류를 제출해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.cmcvincent.or.kr/hospitalguide.issued_clip.sp",
+        "note": "외래 영상은 지정 대리인이 본관 1층 8번 제증명·영상 CD 창구에서 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H030": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_02",
+    "note": "대리인은 환자가 자필로 서명한 동의서와 위임장이 필요해요. 정신건강의학과 기록의 인터넷 신청·발급은 환자 본인만 가능해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_02",
+        "note": "본인은 최근 10년 이내 기록을 온라인으로 발급받을 수 있어요. 입원 중에는 신청할 수 없어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_01",
+        "note": "진료비 영수증은 2년 이내 온라인으로 무료 재발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_01",
+        "note": "진료비 세부내역서는 2년 이내 온라인으로 무료 재발급받을 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_01",
+        "note": "일반진단서는 최초 발급 후 3년 이내에 온라인으로 재발급받을 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_01",
+        "note": "상병명 없는 외래진료사실증명서는 온라인으로 신청하고 발급받을 수 있어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_01",
+        "note": "입퇴원확인서는 병원에서 최초 발급 후 온라인 재발급이 가능해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_02",
+        "note": "지정 대리인이 인터넷으로 사전 신청하면 교수 연구동 3층 의무기록팀에서 방문 수령해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://hallym.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_03",
+        "note": "지정 대리인은 본관 1층 1~4번 창구에서 신청·수납하고 영상의학과에서 CD를 받아요. 발급비는 확인이 필요해요."
+      }
+    ]
+  },
+  "H031": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_04",
+    "note": "대리인은 환자의 자필 동의서와 위임장을 준비해요. 진료기록을 인터넷으로 신청해도 대리인은 병원에서 받아야 해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_04",
+        "note": "본인은 온라인으로 발급받을 수 있어요. 입원 중에는 온라인 신청이 제한돼요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303",
+        "note": "진료비 영수증은 2년 이내 온라인으로 무료 재발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303",
+        "note": "진료비 세부내역서는 2년 이내 온라인으로 무료 재발급받을 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303",
+        "note": "일반진단서는 최초 발급 후 3년 이내에 온라인으로 재발급받을 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303",
+        "note": "상병명 없는 외래진료사실확인서는 즉시 발급되고, 상병명이 있으면 2~7일 걸려요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303",
+        "note": "병원 방문 없이 온라인 신청할 수 있어요. 발급에 2~7일 걸려요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_04",
+        "note": "지정 대리인이 인터넷으로 신청한 경우 구비서류를 갖춰 병원을 방문해야 받을 수 있어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://dongtan.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_05",
+        "note": "지정 대리인은 본관 1층 영상의학과에서 방문 신청하고 수령해요. 병원 수수료표는 DVD 한 장 기준이에요.",
+        "fee": 20000,
+        "feeSource": "https://dongtan.hallym.or.kr/file/file_ptm303_05_01.pdf"
+      }
+    ]
+  },
+  "H032": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://gh.cauhs.or.kr/home/conts/102007001000000.do",
+    "note": "대리인은 환자의 자필 동의서와 위임장 등 구비서류를 온라인으로 제출해도 병원에서 수령해야 해요. 본인이 진료기록을 PDF로 받으면 1,500원이 추가돼요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://gh.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "본인은 최근 10년 이내 기록을 온라인 PDF로 받을 수 있어요. PDF 비용 1,500원이 추가되고 입원 중에는 병동에 신청해요."
+      },
+      {
+        "id": "test",
+        "source": "https://gh.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "최근 10년 이내 검사결과를 본인인증 후 PDF로 받을 수 있어요. PDF 비용 1,500원이 추가되고 입원 중이면 병동에 신청해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://gh.cauhs.or.kr/home/conts/102007001000000.do",
+        "note": "지정 대리인이 구비서류를 온라인으로 제출해도 병원에서 종이 사본을 받아야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://gh.cauhs.or.kr/home/conts/102007003000000.do",
+        "note": "지정 대리인은 환자와 본인의 신분증, 동의서와 위임장을 갖춰 9번 영상복사 창구에서 신청해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H033": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://schmc.ac.kr/bucheon/contents.do?key=3011",
+    "note": "동의서와 위임장에는 환자의 자필 서명이 필요하고 신청일 기준 3개월 이내에 발급받은 구비서류만 인정돼요. 보험사 대리인과 손해사정사의 사전 팩스 신청 절차는 일반 대리인 신청과 달라요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=13498",
+        "note": "병원 온라인 서류발급에서 초진기록지·검사결과지 등 의무기록 사본을 신청할 수 있어요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "온라인 서류발급 안내의 증명서 발급 메뉴에서 진료비 영수증을 선택해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "온라인 서류발급 안내의 증명서 발급 메뉴에서 세부내역서를 선택해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "병원 온라인 증명서 안내에 통원사실증명서가 있어요. 필요한 진단명이 포함되는지는 발급 전에 확인해 주세요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "병원 온라인 증명서 안내에 입퇴원확인서가 있어요. 진단명이 필요한 경우에는 발급 범위를 먼저 확인해 주세요."
+      },
+      {
+        "id": "first",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 초진기록지를 신청해요."
+      },
+      {
+        "id": "operation",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 수술기록지를 신청해요. 수술확인서와는 다른 서류예요."
+      },
+      {
+        "id": "test",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=15070",
+        "note": "온라인 의무기록 사본 발급 메뉴에서 검사결과지를 신청해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.schmc.ac.kr/bucheon/contents.do?key=13498",
+        "note": "외래 기록은 대리인이 접수·수납·의무기록 창구에서 신청서와 구비서류를 제출한 뒤 수령해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://schmc.ac.kr/bucheon/contents.do?key=13500",
+        "note": "외래 영상은 대리인이 접수·수납창구에서 서류 확인을 받고 진료과를 거쳐 영상의학과에서 수령해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H034": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcbucheon.or.kr/hospitalguide.issued_recod.sp",
+    "note": "발급일로부터 3개월 이내 구비서류와 환자가 자필 서명한 동의서·위임장이 필요해요. 진료기록은 1~2장까지 장당 1,000원, 3~5장은 총 3,000원이고 6장부터 장당 100원이 추가돼요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 영수증은 5년 이내 온라인 무료 발급이 가능해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 세부내역서는 5년 이내 온라인 무료 발급이 가능해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명 없는 외래진료확인서는 3년 이내 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명 없는 입퇴원확인서는 3년 이내 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단서는 3년 이내 온라인으로 사본만 재발급받을 수 있어요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://certi.cmcbucheon.or.kr/servlet/PKI?COMMAND=START",
+        "note": "수술확인서는 발급 후 3년 이내에 병원 인터넷 발급센터에서 사본을 재발급받을 수 있어요. 발급료는 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcbucheon.or.kr/hospitalguide.issued_recod.sp",
+        "note": "진료 없이 사본만 필요하면 지정 대리인이 성모관 1층 통합증명서 15~18번 창구에서 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.cmcbucheon.or.kr/hospitalguide.issued_clip.sp",
+        "note": "영상만 필요하면 지정 대리인이 성모관 1층 통합증명서 15~18번 창구에서 신청해요. 구비서류 유효기간은 발급일로부터 3개월이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H035": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.cmcujb.or.kr/hospitalguide.issued_recod.sp",
+    "note": "대리인은 환자가 자필로 서명한 동의서와 위임장을 준비해요. 영상은 제증명 발급창구에서 신청하고 수납한 뒤 받아요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 영수증은 5년 이내 온라인 무료 발급이 가능해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "외래·입원·응급 진료비 세부내역서는 5년 이내 온라인 무료 발급이 가능해요."
+      },
+      {
+        "id": "visit",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명 없는 외래진료확인서는 3년 이내 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단명 없는 입퇴원확인서는 3년 이내 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "진단서는 3년 이내 온라인으로 사본만 재발급받을 수 있어요."
+      },
+      {
+        "id": "surgery",
+        "source": "https://certi.cmcujb.or.kr/servlet/PKI?COMMAND=START",
+        "note": "수술확인서는 발급 후 3년 이내에 병원 인터넷 발급센터에서 사본을 재발급받을 수 있어요. 발급료는 1,000원이에요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.cmcujb.or.kr/hospitalguide.issued_recod.sp",
+        "note": "외래·응급 기록은 지정 대리인이 제증명창구에 신청해요. 입원 중에는 병동 간호사실에 먼저 확인해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.cmcujb.or.kr/hospitalguide.issued_clip.sp",
+        "note": "지정 대리인은 구비서류를 지참해 제증명발급창구에서 신청·수납 후 영상을 받아요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H036": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.uemc.ac.kr/clinic/clinic_pg09_02.jsp",
+    "note": "서류 원본과 주민등록번호 전체를 병원에서 확인해요. 환자가 동의서와 위임장에 직접 서명해야 하며 도장과 지장은 인정되지 않아요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.uemc.ac.kr/clinic/clinic_pg09_02.jsp",
+        "note": "지정 대리인은 제증명 통합서비스 창구에서 신청해요. 동의서와 위임장에는 도장이나 지장 대신 환자의 자필 서명이 필요해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.uemc.ac.kr/clinic/clinic_pg09_04.jsp",
+        "note": "지정 대리인이 구비서류를 제출하고 영상 CD를 받아요. DVD로 복사하면 한 장에 20,000원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H037": {
+    "checked": "2026-12-17",
+    "verified": false,
+    "original": true,
+    "url": "https://guri.hyumc.com/conts/103001001000000.do",
+    "note": "구리병원 서류발급 창구에 환자의 자필 동의서·위임장 제출 방법과 대리 수령 조건을 먼저 확인해 주세요.",
+    "self": [],
+    "proxy": []
+  },
+  "H038": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.dumc.or.kr/is/conts/103006001000000.do",
+    "note": "일산불교병원 의무기록팀에 복사신청서, 환자가 자필로 서명한 동의서, 위임장과 신분증 등 구비서류를 제출해요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.dumc.or.kr/is/conts/103006001000000.do",
+        "note": "같은 주소의 한방병원과 구분해 주세요. 지정 대리인이 구비서류를 갖추고 의무기록팀에 사본을 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.dumc.or.kr/is/conts/103006001000000.do",
+        "note": "지정 대리인이 의무기록팀에 신청하고 원무팀에서 수납 후 영상을 받아요. DVD는 한 장에 20,000원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H039": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.ncc.re.kr/main.ncc?uri=ncc_certificate05",
+    "note": "동의서와 위임장에는 자필 서명과 작성일, 필요한 기록의 종류와 날짜를 적어야 해요. 영상 DVD는 방문 발급이며 대리 수령 가능 여부는 별도 확인이 필요해요.",
+    "self": [
+      {
+        "id": "record",
+        "source": "https://www.ncc.re.kr/main.ncc?uri=ncc_certificate05",
+        "note": "환자 본인은 홈페이지에서 사본을 신청하고 결제 후 출력할 수 있어요. 영상 DVD는 방문해야 해요."
+      },
+      {
+        "id": "receipt",
+        "source": "https://ncc.re.kr/main.ncc?uri=issue_service",
+        "note": "진료비 계산서·영수증은 진료일을 기준으로 온라인 조회·출력이 가능해요."
+      },
+      {
+        "id": "detail",
+        "source": "https://ncc.re.kr/main.ncc?uri=issue_service",
+        "note": "진료비 세부산정내역서는 최근 5년 이내 내역을 한 번에 최대 3개월씩 온라인 출력할 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://ncc.re.kr/main.ncc?uri=issue_service",
+        "note": "진단명과 상병명이 없는 외래 진료사실확인서를 온라인에서 출력할 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.ncc.re.kr/main.ncc?uri=ncc_certificate05",
+        "note": "지정 대리인은 신관 1층 의료정보통합창구에서 신청해요. 동의서와 위임장에 작성일, 기록 종류와 날짜를 구체적으로 적어야 해요."
+      }
+    ]
+  },
+  "H040": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://mjh.or.kr/main/contents.do?idx=4900",
+    "note": "환자가 자필로 서명한 동의서와 위임장을 준비해요. 해외 체류·군 복무·수감으로 원본 제출이 어려우면 팩스나 스캔 파일 출력물을 미리 준비할 수 있어요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://mjh.or.kr/main/contents.do?idx=4900",
+        "note": "고양시 화정동 명지병원이에요. 외래 기록은 지정 대리인이 사본발급 창구에 구비서류를 제출해 신청해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://mjh.or.kr/main/contents.do?idx=4900",
+        "note": "지정 대리인이 환자의 동의서와 위임장 등 구비서류를 갖춰 신청해요. DVD는 한 장에 20,000원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H041": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://yi.severance.healthcare/yi/patient-carer/record/medical-record/documents.do",
+    "note": "작성한 지 일주일 이내인 환자 자필 동의서와 위임장 원본만 받아요. 유전자검사 결과는 대리 발급할 수 없어요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://yi.severance.healthcare/yi/faq/faq.do?article.offset=0&articleLimit=20&articleNo=120017&mode=view",
+        "note": "병원 홈페이지의 온라인 제증명 메뉴에서 영수증을 무료로 발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://yi.severance.healthcare/yi/faq/faq.do?article.offset=0&articleLimit=20&articleNo=120017&mode=view",
+        "note": "병원 홈페이지의 온라인 제증명 메뉴에서 세부내역서를 무료로 발급받을 수 있어요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://yi.severance.healthcare/yi/patient-carer/record/medical-record/documents.do",
+        "note": "지정 대리인은 일주일 이내에 작성한 환자 자필 동의서와 위임장 원본을 제출해야 해요. 유전자검사 결과는 대리 발급할 수 없어요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://yi.severance.healthcare/yi/faq/faq.do?article.offset=0&articleLimit=20&articleNo=120077&mode=view",
+        "note": "지정 대리인은 환자의 자필 동의서·위임장 등 구비서류를 갖추고 지하 1층 서류영상발급센터에서 신청해요. 원본 준비 여부를 먼저 확인해 주세요."
+      }
+    ]
+  },
+  "H042": {
+    "checked": "2026-12-17",
+    "verified": false,
+    "original": true,
+    "url": "https://www.dmc.or.kr/conts/103002004000000.do",
+    "note": "지정 대리인의 기록·영상 발급 가능 여부와 위임장 원본 요건을 분당제생병원에 먼저 확인해 주세요.",
+    "self": [],
+    "proxy": []
+  },
+  "H043": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.scmc.kr/treatmentinfo/onlineCertificate/",
+    "note": "동의서와 위임장은 자필 서명한 원본을 제출해야 해요. 병원의 영상 발급 안내와 제증명 요금표에 적힌 DVD 비용이 달라 신청 전 확인이 필요해요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.scmc.kr/useguide/EmrInfo/",
+        "note": "지정 대리인은 지하 1층 제증명창구에서 신청해요. 평일 사본 발급 접수는 오후 5시에 마감해요."
+      }
+    ]
+  },
+  "H044": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://seoul.eumc.ac.kr/guide/medicalRecord.do",
+    "note": "동의서와 위임장은 자필 서명만 인정돼요. 본인이 온라인으로 영수증과 상세내역서를 신청하면 발급료는 무료지만 대행 수수료 1,100원은 별도예요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://seoul.eumc.ac.kr/guide/proofInfo.do",
+        "note": "본인은 외래·입원 진료비 계산영수증을 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://seoul.eumc.ac.kr/guide/proofInfo.do",
+        "note": "본인은 진료비 상세내역서를 온라인으로 신청할 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://seoul.eumc.ac.kr/guide/proofInfo.do",
+        "note": "본인은 외래 통원진료확인서를 온라인으로 신청할 수 있어요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://seoul.eumc.ac.kr/guide/proofInfo.do",
+        "note": "본인은 입퇴원확인서를 온라인으로 신청할 수 있어요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://seoul.eumc.ac.kr/guide/proofInfo.do",
+        "note": "진단서는 본인이 온라인으로 재발급받을 수 있어요. 최초 발급은 진료과에 문의하세요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://seoul.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "대리인은 1층 의무기록 발급창구에 방문해요. 동의서에 필요한 날짜와 기록 범위를 구체적으로 적어야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://seoul.eumc.ac.kr/guide/medicalRecord.do",
+        "note": "환자가 직접 서명한 동의서와 위임장 등 구비서류를 갖춰 1층 의무기록 발급창구에서 신청해요.",
+        "fee": 10000,
+        "feeSource": "https://seoul.eumc.ac.kr/m/guide/proofInfo.do"
+      }
+    ]
+  },
+  "H045": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=1396&mi=35282",
+    "note": "환자가 법정 양식에 자필로 서명해야 해요. 군 복무·수감·해외 체류로 원본 제출이 어렵다면 가족 대리 신청에 필요한 증빙과 팩스·스캔 출력물 제출 방법을 확인해 주세요.",
+    "self": [
+      {
+        "id": "receipt",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=2712&mi=35755",
+        "note": "로그인 후 외래·입원 진료비 계산서 영수증을 PC에서 출력할 수 있어요."
+      },
+      {
+        "id": "detail",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=2712&mi=35755",
+        "note": "본인 진료 내역에 따라 외래·입원 진료비 세부산정내역을 온라인으로 발급받을 수 있어요."
+      },
+      {
+        "id": "visit",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=2712&mi=35755",
+        "note": "통원확인서는 상병명 없는 양식과 재발행 등 발급 범위를 로그인 후 확인하세요."
+      },
+      {
+        "id": "discharge",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=2712&mi=35755",
+        "note": "상병명 없는 입퇴원확인서 또는 재발행은 로그인 후 신청 가능 여부를 확인하세요."
+      },
+      {
+        "id": "diagnosis",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=2712&mi=35755",
+        "note": "국문·영문 진단서는 재발행만 온라인으로 안내해요."
+      }
+    ],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=1396&mi=35282",
+        "note": "대리인은 환자가 자필 서명한 동의서·위임장 등을 갖춰 평일에 중앙관 1층 통합의무기록·제증명 창구를 방문해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.bohun.or.kr/seoul/cm/cntnts/cntntsView.do?cntntsId=1396&mi=35282",
+        "note": "대리인은 중앙관 1층에서 영상 CD를 신청해요. 복사 비용은 병원에 확인하세요."
+      }
+    ]
+  },
+  "H046": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.seoulmc.or.kr/pms/contents/contents.do?contseqn=356&decorator=pmsweb&menucdv=05040200&sitecdv=S0000100",
+    "note": "환자가 자필로 서명한 동의서와 위임장이 필요해요. 사본은 첫 장 1,000원에 2~5장은 장당 500원, 6장부터는 장당 100원이 추가돼요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.seoulmc.or.kr/pms/contents/contents.do?contseqn=356&decorator=pmsweb&menucdv=05040200&sitecdv=S0000100",
+        "note": "대리인은 환자가 자필 서명한 동의서와 위임장, 양측 신분증 등 구비서류를 확인해 주세요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.seoulmc.or.kr/pms/contents/contents.do?contseqn=356&decorator=pmsweb&menucdv=05040200&sitecdv=S0000100",
+        "note": "영상 CD도 대리인 구비서류를 갖춰 신청해요. 촬영일과 필요한 검사를 먼저 확인하세요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H047": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.nmc.or.kr/nmc/contents/issuance_copy_medical_records_guide",
+    "note": "동의서와 위임장에 환자의 자필 서명이 필요해요. 정신건강의학과 기록을 친족이나 대리인이 신청할 때는 주치의 면담을 거쳐야 해요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.nmc.or.kr/nmc/contents/issuance_copy_medical_records_guide",
+        "note": "대리인은 본관 1층 9번 창구에 구비서류를 제출해요. 환자가 대리 발급 중지를 신청한 경우에는 해지 절차가 필요해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.nmc.or.kr/nmc/contents/issuance_medical_imaging_cd",
+        "note": "대리인은 본관 1층 9번 창구에서 신청해요. CD는 700MB까지이고 701~3,000MB는 DVD 2만 원으로 안내해요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H048": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.eulji.or.kr/clinic/clinic_pg09_05.jsp",
+    "note": "환자가 직접 서명한 동의서와 위임장이 필요해요. 군 복무·해외 체류·수감 등으로 원본 제출이 어려우면 증빙과 자필 서류의 팩스·스캔 출력물을 제출할 수 있어요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.eulji.or.kr/clinic/clinic_pg09_05.jsp",
+        "note": "진료 없이 사본만 필요하면 지정 대리인이 본관 1층 창구에 방문해요. 동의서에 발급 범위를 구체적으로 적어 주세요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://eulji.or.kr/clinic/clinic_pg09_04.jsp",
+        "note": "지정 대리인이 구비서류를 갖춰 본관 1층 의무기록창구에서 받아요. DVD로 발급하면 한 장에 2만 원이에요.",
+        "fee": 10000
+      }
+    ]
+  },
+  "H049": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://www.paik.ac.kr/sanggye/user/bbs/BMSR00062/list.do?menuNo=700142",
+    "note": "기록이나 영상의 대리 발급에는 제한이 있어요. 신청 전에 자필 서명한 동의서와 위임장, 최근 3개월 이내에 발급한 원본이 필요한지 병원에 확인해 주세요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://www.paik.ac.kr/sanggye/user/bbs/BMSR00062/list.do?menuNo=700142",
+        "note": "병원은 대리인 발급이 가능하다고 안내해요. 신청 전 의무기록사본 발급 안내에서 제한 사항과 필요한 서류를 확인하세요."
+      },
+      {
+        "id": "image",
+        "label": "영상 CD",
+        "source": "https://www.paik.ac.kr/sanggye/user/bbs/BMSR00062/list.do?menuNo=700142",
+        "note": "병원은 영상 CD의 대리인 발급을 안내해요. 의료영상자료 복사 안내에서 신청 조건과 비용을 먼저 확인하세요."
+      }
+    ]
+  },
+  "H050": {
+    "checked": "2026-12-17",
+    "verified": true,
+    "original": true,
+    "url": "https://hangang.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_02",
+    "note": "동의서에 날짜와 기록 범위를 적고 동의서·위임장에 환자가 자필로 서명해야 해요. 친족관계증명서가 필요한 경우 사본 발급일 기준 3개월 이내 서류만 인정돼요.",
+    "self": [],
+    "proxy": [
+      {
+        "id": "record",
+        "label": "진료기록 사본",
+        "source": "https://hangang.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_02",
+        "note": "환자가 지정한 대리인이 구비서류를 지참해 방문해요. 동의서에 날짜와 필요한 기록 범위를 구체적으로 적어야 해요."
+      },
+      {
+        "id": "image",
+        "label": "영상 DVD",
+        "source": "https://hangang.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm303_03",
+        "note": "대리인은 영상의학과에 신청한 뒤 수납하고 영상의학과에서 받아요. 병원 수수료표의 DVD 한 장 기준이에요.",
+        "fee": 20000
+      }
+    ]
+  },
+  "H051": {
+    "checked": "2026-12-17",
+    "verified": false,
+    "original": true,
+    "url": "https://www.goodmhospital.co.kr/page/?M2_IDX=40636",
+    "note": "평택 굿모닝병원에 의무기록 사본 신청과 위임 서류 제출 조건을 먼저 확인해 주세요.",
+    "self": [],
+    "proxy": []
+  }
+}

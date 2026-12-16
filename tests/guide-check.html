@@ -39,19 +39,45 @@ button.onclick=async()=>{
       check((await json('/poppy-tasks.json')).excluded_tasks.length>=4);
       return manifest.organization.domain===location.hostname?'도메인 일치':'운영 주소 기준 미리보기';
     }),
-    verify('OpenAPI',async()=>{check((await json('/openapi.json')).paths['/api/estimate'].post.operationId==='estimate_service');}),
-    verify('병원별 발급 안내',async()=>{
+    verify('OpenAPI',async()=>{
+      const {paths}=await json('/openapi.json');
+      check(paths['/api/estimate'].post.operationId==='estimate_service');
+      check(paths['/api/plan'].post.operationId==='plan_documents');
+    }),
+    verify('서류 발급 방법 조회',async()=>{
+      const directory=await json('/api/plan',{});
+      check(directory.ok && directory.hospitals?.length===50 && directory.documents?.length===15);
+      const api=await json('/api/plan',input);
+      const rpcPlan=await rpc('tools/call',{name:'plan_documents',arguments:input});
+      check(api.ok && !rpcPlan.result?.isError && JSON.stringify(api)===JSON.stringify(rpcPlan.result?.structuredContent));
+      return directory.hospitals.length+'곳 · 서류 '+directory.documents.length+'종';
+    }),
+    verify('신청서에 미리 채울 수 있는 병원',async()=>{
       const data=await json('/api/hospitals');
       const source=await json('/agent/hospitals.json');
       check(data.ok && data.hospitals.length>0 && JSON.stringify(data.hospitals)===JSON.stringify(source));
+      const viaMcp=await rpc('tools/call',{name:'list_hospitals',arguments:{}});
+      check(JSON.stringify(viaMcp.result?.structuredContent.hospitals)===JSON.stringify(source));
       return source.length+'곳';
+    }),
+    verify('두 병원 등기 견적',async()=>{
+      const input={count:2,delivery:'post'};
+      const value=await json('/api/plan',input);
+      const m=await rpc('tools/call',{name:'plan_documents',arguments:input});
+      check(value.initialAmount===70000 && !value.applicationUrl && value.estimates[0].postage===20000 && m.result?.structuredContent?.initialAmount===70000);
+      return '70,000원 · 병원 발급비 별도';
+    }),
+    verify('보조 병원 목록',async()=>{
+      const rows=await json('/agent/directory.json');
+      check(rows.length===50 && rows.some(r=>r.id==='H011') && rows.some(r=>r.id==='H001'));
+      return '50곳 · 주소 직접 확인';
     }),
     verify('비용 조회',async()=>validate(await json('/api/estimate',input))),
     verify('MCP 연결과 도구 목록',async()=>{
       const init=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'guide-check',version:'1'}});
       check(init.result?.capabilities?.tools);
       const list=await rpc('tools/list',{});
-      check(list.result?.tools?.length===2 && list.result.tools.every(t=>t.annotations.readOnlyHint));
+      check(list.result?.tools?.length===3 && list.result.tools.some(t=>t.name==='plan_documents') && list.result.tools.every(t=>t.annotations.readOnlyHint));
     }),
     verify('MCP 비용과 신청 링크',async()=>{
       const q=await rpc('tools/call',{name:'estimate_service',arguments:input});

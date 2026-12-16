@@ -18,14 +18,14 @@ test('only fixed public operations, same discovery domain, no payment routes',()
   const tasks=JSON.parse(read('poppy-tasks.json'));
   const origin=new URL(service.guideUrl).origin;
   assert.equal(schema.servers[0].url,origin);
-  assert.deepEqual(Object.keys(schema.paths),['/api/hospitals','/api/estimate']);
+  assert.deepEqual(Object.keys(schema.paths),['/api/hospitals','/api/estimate','/api/plan']);
   assert.equal(poppy.organization.domain,new URL(origin).host);
   assert.equal(poppy.web.disabled,true);
   assert.equal(poppy.tasks.endpoint,origin+'/poppy-tasks.json');
   assert.ok(tasks.excluded_tasks.length>=4);
   for(const p of poppy.apis) assert.equal(p.url,origin+(p.type==='openapi'?'/openapi.json':'/mcp'));
   const config=read('netlify.toml');
-  assert.deepEqual([...config.matchAll(/from = "([^"]+)"/g)].map(m=>m[1]),['/mcp','/api/hospitals','/api/estimate']);
+  assert.deepEqual([...config.matchAll(/from = "([^"]+)"/g)].map(m=>m[1]),['/mcp','/api/hospitals','/api/estimate','/api/plan']);
   assert.match(read('sitemap.xml'),/\/guide\/<\/loc>/);
 });
 test('each published quote, prefill, OpenAPI and MCP agree with the existing intake fee function',async()=>{
@@ -108,7 +108,7 @@ test('metrics allow only anonymous counters and honor privacy/QA flags',()=>{
   }
 });
 
-test('supported browser agents see only the two public operations and reject extra arguments',async()=>{
+test('supported browser agents see only the three public operations and reject extra arguments',async()=>{
   for (const variant of ['document','window','absent']) {
     const tools={};
     const registry={registerTool:t=>{ tools[t.name]=t; }};
@@ -117,7 +117,7 @@ test('supported browser agents see only the two public operations and reject ext
     await vm.runInNewContext(read('guide/tools.js'),{window,document,navigator:{},AbortController,URL,location:{origin:'https://preview.example'},
       fetch:async p=>({json:async()=>JSON.parse(read(p.slice(1)))}),createSeoryuGuide:require('../agent/rules.js')});
     if (variant==='absent') {assert.equal(Object.keys(tools).length,0);continue;}
-    assert.deepEqual(Object.keys(tools),['list_hospitals','estimate_service']);
+    assert.deepEqual(Object.keys(tools),['list_hospitals','estimate_service','plan_documents']);
     assert.ok(Object.values(tools).every(t=>t.annotations.readOnlyHint));
     assert.ok(Object.values(tools).every(t=>t.naturalLanguageProperties.outputSchema.type==='object'));
     assert.equal((await tools.list_hospitals.execute()).hospitals.length,hospitals.length);
