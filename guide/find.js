@@ -86,7 +86,7 @@
   if(list){
     get('directory').then(data=>{if(Array.isArray(data)){directory=data;refresh();}});
     id('find').addEventListener('input',refresh);id('area').addEventListener('change',refresh);
-    id('reset').onclick=()=>{id('find').value='';id('area').value='';kind.value='';preferredVia='email';count.value='1';refresh();id('find').focus();};
+    id('reset').onclick=()=>{id('find').value='';id('area').value='';kind.value='';preferredVia='email';count.value='1';refresh();sync();id('find').focus();};
   }
   get('documents').then(data=>{if(Array.isArray(data)){tips=data;refresh();}});
   kind.addEventListener('change',()=>{
@@ -95,7 +95,9 @@
   });
   function sync(){
     const code=hashState();
-    if(!list)history.replaceState(null,'',location.pathname+location.search+(code?'#'+code:''));
+    // Keep shared finder links in step with a changed choice. The search
+    // box and location filter never enter the fragment.
+    try{history.replaceState(null,'',location.pathname+location.search+(code?'#'+code:''));}catch{}
   }
   for(const e of [via,count])e.addEventListener('change',()=>{
     if(e===via)preferredVia=via.value;

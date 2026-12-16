@@ -58,3 +58,89 @@ test('two unnamed hospitals, one mailing fee, no inferred application',()=>{
  assert.equal(p.estimates[0].estimatedTotal,null);
  assert.equal(read(new URL(p.guideUrl).hash,known).count,2);
 });
+
+test('guide sharing metadata identifies the canonical guide and repeats its visible rate',()=>{
+ const html=fs.readFileSync(require.resolve('../guide/index.html'),'utf8');
+ const attribute=key=>html.match(new RegExp('<meta (?:name|property)="'+key+'" content="([^"]+)"'))[1];
+ const canonical=html.match(/rel="canonical" href="([^"]+)"/)[1];
+ assert.equal(attribute('og:url'),canonical);
+ assert.equal(attribute('og:type'),'website');
+ assert.equal(attribute('og:description'),attribute('description'));
+ assert.ok(attribute('description').includes('25,000원'));
+});
+
+// Use the production handler, generated options and browser script. Replace only
+// the DOM and public-file reads so no live site or analytics calls are made.
+test('document-first plans keep each selection from POST through the finder and branch links',async t=>{
+ const {handler}=require('../netlify/functions/plan.js');
+ const {Script}=require('node:vm');
+ const html=fs.readFileSync(require.resolve('../guide/find/index.html'),'utf8');
+ const js=new Script(fs.readFileSync(require.resolve('../guide/find.js'),'utf8'));
+ const controls=key=>[...html.split('<select id="'+key+'">')[1].split('</select>')[0].matchAll(/<option value="([^"]*)"/g)].map(([,value])=>({value}));
+ const [rate,post]=html.match(/data-rate="(\d+)" data-post="(\d+)"/).slice(1);
+ const show=href=>{
+   const location=new URL(href);
+   const fields={};
+   for(const key of ['kind','via','count','estimate','places','quote','tip','find','area','total','reset']){
+     fields[key]={value:'',focus(){},addEventListener(event,fn){this[event]=fn;}};
+   }
+   for(const key of ['kind','via','count']){
+     const options=controls(key);
+     Object.assign(fields[key],{options,value:options[0].value});
+   }
+   fields.estimate.dataset={rate,post};
+   const url=new URL(html.match(/id="H001"[^>]*><a class="entry" href="([^"]+)"/)[1],location);
+   fields.places.children=[{id:'H001',dataset:{self:'record',proxy:'image'},querySelector:s=>s==='.entry'?url:{textContent:'분당서울대병원'}}];
+   const document={getElementById:k=>fields[k],querySelectorAll:()=>[],addEventListener(){}};
+   const window={seoryuView:require('../agent/view-state.js'),addEventListener(){}};
+   const history={replaceState:(_s,_t,path)=>{location.href=new URL(path,location).href;}};
+   const fetch=async path=>({json:async()=>path==='/agent/directory.json'?directory:require('../agent/documents.json')});
+   js.runInNewContext({document,window,location,history,URL,URLSearchParams,fetch});
+   return {fields,location,url};
+ };
+ t.mock.timers.enable({apis:['Date'],now:Date.now()});
+ let checked=0;
+ for(const kind of known){
+   t.mock.timers.tick(11000);
+   for(let count=1;count<=10;count++)for(const via of [undefined,'post','email']){
+     const input={document:kind,delivery:via};
+     if(count>1)input.count=count;
+     const res=await handler({httpMethod:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)});
+     if(kind==='image'&&via==='email'){assert.equal(res.statusCode,400);continue;}
+     assert.equal(res.statusCode,200);
+     const p=JSON.parse(res.body);
+     assert.equal(p.document.id,kind);
+     assert.equal(p.applicationUrl,null);
+     assert.equal(p.hospitals.length,50);
+     const {fields,location,url}=show(p.guideUrl);
+     assert.equal(location.pathname,'/guide/find/');
+     assert.equal(url.pathname,'/guide/find/h001/');
+     assert.equal(url.hash,location.hash);
+     assert.ok(fields.kind.options.some(x=>x.value===kind));
+     assert.equal(fields.kind.value,kind);
+     assert.equal(fields.count.value,String(count));
+     const delivery=kind==='image'?'post':via||'email';
+     assert.equal(fields.via.value,delivery);
+     assert.equal(fields.via.disabled,kind==='image');
+     const total=p.estimates.find(x=>x.delivery===delivery).initialAmount;
+     assert.ok(fields.quote.textContent.includes(total.toLocaleString('ko-KR')+'원'));
+     checked++;
+   }
+ }
+ assert.equal(checked,440);
+ const {fields,location,url}=show(plan({document:'operation'}).guideUrl);
+ fields.find.value='분당서울';
+ fields.count.value='2';fields.count.change();
+ fields.via.value='post';fields.via.change();
+ assert.equal(location.hash,'#operation~2P');
+ assert.equal(url.hash,location.hash);
+ fields.reset.onclick();
+ assert.equal(location.hash,'');
+ assert.equal(url.hash,'');
+ for(const h of directory.filter(h=>!facts[h.id].verified)){
+   const p=plan({hospital:h.id,document:'operation'});
+   assert.equal(p.applicationUrl,null);
+   assert.equal(new URL(p.guideUrl).hash,'#'+h.id);
+   assert.equal(p.next,'inquire');
+ }
+});

@@ -25,11 +25,17 @@ function plan(input){
       estimatedTotal:oneDisc===null?null:fee+postage+oneDisc};
   };
   const costs=proxy=>method?[estimate(method,proxy)]:[estimate('email',proxy),estimate('post',proxy)];
-  if(count>1||delivery||doc?.id==='image'){
+  if(count>1||delivery||doc){
     const estimates=costs(null);
     Object.assign(info,{count,delivery:method,estimates,initialAmount:method?estimates[0].initialAmount:null,
       costNote:'서로 다른 병원 수 기준 대행료와 한 번의 배송료입니다. 병원 발급비 별도, 발급 조건은 지점별로 확인하세요. 이 금액으로 송금하지 마세요.'});
-    info.guideUrl+='#'+encode({kind:doc?.id||'',count,via:delivery||'email'});
+    // Document-first searches have no branch yet. Carry only public choices
+    // into the finder, including a single document with no delivery selected.
+    if(!row){
+      if(doc)info.document=doc;
+      const fragment=encode({kind:doc?.id||'',count,via:delivery||'email'});
+      if(fragment)info.guideUrl+='#'+fragment;
+    }
   }
   if(!row)return {...info,documents:docs.map(({id,label})=>({id,label})),hospitals:directory.map(({id,name,address,aliases})=>({id,name,area:address.split(' ').slice(0,2).join(' '),alias:aliases[0]||name})),message:'지점이 모호하면 먼저 병원 소재지를 확인하세요. 목록은 대행 가능 여부와 무관한 조사 범위입니다.'};
   const fact=facts[row.id], {id,name,address,aliases}=row;
