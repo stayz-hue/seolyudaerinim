@@ -1425,6 +1425,23 @@ function onHospFocus(idx) {
   if (q.length >= 2) searchHospital(q, idx);
 }
 
+// 보조 목록은 실시간 조회 실패 또는 0건일 때만 불러온다. 검색어를 추가 전송하지 않는다.
+let localSearchLoad;
+function loadLocalSearch() {
+  if (window.seoryuLocalSearch) return Promise.resolve(window.seoryuLocalSearch);
+  if (!localSearchLoad) {
+    localSearchLoad = new Promise(function(resolve, reject) {
+      const script = document.createElement('script');
+      script.src = '/agent/local-search.js';
+      script.referrerPolicy = 'no-referrer';
+      script.onload = function() { resolve(window.seoryuLocalSearch); };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    }).finally(function() { localSearchLoad = null; });
+  }
+  return localSearchLoad;
+}
+
 function searchHospital(query, idx, delay = 0) {
   const drop = document.getElementById('hospDrop_' + idx);
   if (!drop || v('hospital_' + idx).trim() !== query) return;
@@ -1491,6 +1508,44 @@ function searchHospital(query, idx, delay = 0) {
     status.textContent = message;
     drop.appendChild(status);
     drop.appendChild(manual);
+    return status;
+  }
+  function offerLocal(message) {
+    const status = showStatus(message);
+    loadLocalSearch()
+      .then(function(api) { return isCurrent() && api ? api.lookup(query) : []; })
+      .then(function(matches) {
+        if (!matches.length) return;
+        deferResults(function() {
+          // 직접 입력 버튼을 교체하지 않는다. 주소를 확인한 경우에만 기존 수기 경로로 넘긴다.
+          status.setAttribute('role', 'status');
+          status.textContent = message + ' · 저장된 목록에서 병원과 주소를 확인해 주세요.';
+          matches.forEach(function(h) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'hosp-item hosp-local';
+            const name = document.createElement('span');
+            name.className = 'hosp-item-name';
+            name.textContent = h.name;
+            const address = document.createElement('span');
+            address.className = 'hosp-item-addr';
+            address.textContent = h.address + ' · ' + h.checked + ' 확인';
+            item.appendChild(name);
+            item.appendChild(address);
+            item.onclick = function(event) {
+              event.stopPropagation();
+              if (!isCurrent()) return;
+              if (!confirm(h.name + '\n' + h.address + '\n\n이 병원이 맞나요? 확인하면 직접 입력란에 이름과 주소를 채워요.')) return;
+              if (!isCurrent()) return;
+              document.getElementById('hospital_' + idx).value = h.name;
+              document.getElementById('hospAddr_' + idx).value = h.address;
+              manualInput(idx);
+            };
+            drop.appendChild(item);
+          });
+        });
+      })
+      .catch(function() { /* 보조 목록이 없어도 직접 입력은 계속 사용할 수 있다. */ });
   }
   drop.classList.add('show');
   showStatus('검색 중…');
@@ -1500,7 +1555,7 @@ function searchHospital(query, idx, delay = 0) {
     fetchHospitalResults(query, idx)
       .then(function(res) {
         deferResults(function renderPlaces() {
-          if (!res.places.length) { showStatus('검색 결과 없음'); return; }
+          if (!res.places.length) { offerLocal('실시간 검색 결과 없음'); return; }
           drop.textContent = '';
           res.places.forEach(function(place) {
             const item = document.createElement('button');
@@ -1528,7 +1583,7 @@ function searchHospital(query, idx, delay = 0) {
         });
       })
       .catch(function() {
-        deferResults(function() { showStatus('검색 실패'); });
+        deferResults(function() { offerLocal('실시간 검색 실패'); });
       });
   }
   if (delay) searchTimers[idx] = setTimeout(runSearch, delay);
